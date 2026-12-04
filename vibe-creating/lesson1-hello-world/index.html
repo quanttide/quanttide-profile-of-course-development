@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#6b4423">
+<title>AI 创意课 — 课时1：完整制作你的第一部漫画</title>
+<style>
+  :root{
+    --coffee:#6b4423; --caramel:#b4793a; --accent:#a8562f; --gold:#b4793a;
+    --cream:#fffdf8; --ink:#3a271c; --sub:#8a7358; --green:#3f8c63;
+    --paper:#fffdf8; --night:#2f261c;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  body{
+    min-height:100vh;min-height:100dvh;
+    background:linear-gradient(170deg,#f6e8d2 0%,#efe0c8 48%,#e2cdae 100%);
+    background-attachment:fixed;
+    font-family:"PingFang SC","Microsoft YaHei","Noto Serif CJK SC",serif;
+    color:var(--ink);padding:22px 14px 44px;line-height:1.7;
+  }
+  .wrap{max-width:600px;margin:0 auto}
+
+  .hero{text-align:center;padding:12px 6px 24px}
+  .kicker{display:inline-block;font-size:12px;letter-spacing:.18em;color:var(--accent);
+    border:1px solid rgba(168,86,47,.4);border-radius:999px;padding:5px 14px;margin-bottom:14px;font-weight:800}
+  .hero h1{font-size:28px;line-height:1.35;margin:0 0 8px;font-weight:900;color:var(--coffee)}
+  .hero p{margin:0;font-size:14px;color:var(--sub)}
+
+  .flow{display:flex;align-items:center;gap:5px;background:var(--paper);border:1px solid rgba(107,68,35,.14);
+    border-radius:12px;padding:11px 12px;margin-bottom:14px;flex-wrap:wrap;justify-content:center;
+    box-shadow:0 3px 14px rgba(107,68,35,.06)}
+  .flow .it{font-size:11.5px;color:#a08a6f;white-space:nowrap}
+  .flow .it b{font-weight:700}
+  .flow .arw{color:#c9b49a;font-size:13px}
+
+  .card{background:var(--cream);border-radius:20px;padding:4px 18px;
+    box-shadow:0 16px 40px rgba(107,68,35,.18);margin-bottom:14px}
+
+  .step{padding:18px 2px;border-bottom:1px dashed rgba(138,111,92,.28)}
+  .step:last-child{border-bottom:none}
+  .head{display:flex;gap:12px;align-items:flex-start}
+  .num{flex:0 0 34px;height:34px;border-radius:50%;background:var(--caramel);color:#fff;
+    font-weight:800;font-size:18px;display:flex;align-items:center;justify-content:center;
+    box-shadow:0 4px 0 #8c5a2a;font-family:sans-serif}
+  .head h2{font-size:17.5px;margin:1px 0 5px;font-weight:900;color:var(--coffee)}
+  .head .do{font-size:13.5px;color:var(--sub);line-height:1.65}
+  .head .do b{color:var(--accent)}
+
+  .result{margin:13px 0 0 46px;background:#fff;border:1px solid rgba(138,111,92,.18);
+    border-left:4px solid var(--gold);border-radius:10px;padding:12px 13px}
+  .result .lab{font-size:11px;font-weight:800;letter-spacing:.05em;color:#b07d1f;margin-bottom:8px}
+  .mock-input{background:#faf3e6;border:1px solid #e8d9c1;border-radius:8px;
+    padding:10px 12px;font-size:13px;color:#5a4634;line-height:1.7}
+  .mock-input .q{color:var(--accent);font-weight:700}
+  .mock-step{font-size:12.5px;color:#6b5a48;line-height:1.95;font-family:"SFMono-Regular",Consolas,monospace}
+  .mock-step .run{color:var(--caramel)}
+  .mock-step .ok{color:var(--green);font-weight:700}
+
+  .source{background:#faf3e6;border:1px solid #e8d9c1;border-radius:8px;
+    padding:11px 13px;font-size:12.5px;color:#6b5641;line-height:1.9;margin-top:12px;max-height:150px;overflow:auto}
+  .source .t{font-weight:800;color:var(--coffee);display:block;margin-bottom:4px}
+
+  .copybox{margin-top:12px;background:#fff;border:2px dashed var(--caramel);border-radius:12px;padding:13px}
+  .copybox .label{font-size:12px;color:var(--accent);font-weight:800;margin-bottom:9px}
+  .code-real{background:var(--night);color:#f3e7d2;border-radius:10px;padding:12px 13px;
+    font-size:12.8px;line-height:1.8;white-space:pre-wrap;word-break:break-word;
+    font-family:"PingFang SC","Microsoft YaHei",monospace;max-height:230px;overflow:auto}
+  .btn{display:block;width:100%;margin-top:11px;border:none;border-radius:11px;
+    background:var(--caramel);color:#fff;font-size:15px;font-weight:800;padding:12px;
+    cursor:pointer;box-shadow:0 5px 0 #8c5a2a;transition:transform .08s,box-shadow .08s}
+  .btn:active{transform:translateY(4px);box-shadow:0 1px 0 #8c5a2a}
+  .btn.done{background:var(--green);box-shadow:0 5px 0 #2f7a4b}
+
+  .tip{background:rgba(255,255,255,.55);border:1px solid rgba(107,68,35,.12);border-radius:14px;
+    padding:14px 16px;color:#5a4634;font-size:13px;line-height:1.7;margin-top:4px}
+  .tip b{color:var(--accent)}
+  .foot{text-align:center;color:#a08a6f;font-size:12.5px;margin-top:24px;line-height:1.8}
+  .foot strong{color:var(--coffee)}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="hero">
+    <span class="kicker">AI 创意课 · Hello World</span>
+    <h1>完整制作你的第一部漫画</h1>
+    <p>四步把一段小说变成一部漫画草稿。工具用元宝，每步都告诉你「做完会看到什么」</p>
+  </div>
+
+  <div class="flow">
+    <span class="it"><b>① 视觉化改写</b></span><span class="arw">›</span>
+    <span class="it"><b>② 分镜脚本</b></span><span class="arw">›</span>
+    <span class="it"><b>③ 逐格制作</b></span><span class="arw">›</span>
+    <span class="it"><b>④ 保存发布</b></span>
+  </div>
+
+  <div class="card">
+
+    <!-- 第 1 步 -->
+    <div class="step">
+      <div class="head">
+        <div class="num">1</div>
+        <div>
+          <h2>把小说视觉化：文字先梳理成画面</h2>
+          <div class="do">打开元宝，复制下面整段（指令 + 你的小说片段）发给它。<b>小说转漫画的关键：很多文字不好表达，要先梳理成视觉。</b></div>
+        </div>
+      </div>
+      <div class="source">
+        <span class="t">示例素材 · 重生言情第二章 · 海边重逢（换成你自己的片段）</span>
+        重逢那天下午，她在海边的步道上慢慢走着。十年没见，他一眼就认出了她。她也看见了他，脚步顿住，海风吹乱了她的头发。两个人隔着十几步站着，谁也没有先开口。她想装作没看见转身走，可眼睛已经出卖了她。
+      </div>
+      <div class="copybox">
+        <div class="label">点按钮一键复制（指令 + 素材）</div>
+        <div class="code-real" id="p1">我们要把小说改漫画，提炼小说的关键视觉元素并串联剧情。请先读完下面的片段，告诉我每一幕可以用什么画面表现——心理活动、回忆、对话里说不出来的东西，都要变成看得见的画面。
+
+片段：（见上方素材，已随这条一并复制）</div>
+        <button class="btn" type="button" onclick="copyPrompt('p1','source',this)">复制这段，发给元宝</button>
+      </div>
+      <div class="result">
+        <div class="lab">做完你会看到</div>
+        <div class="mock-input">元宝把这段拆成一串看得见的画面：<span class="q">"步道上独行的背影 → 隔着十几步的对视 → 风吹乱头发的特写 → 她转身又停住"</span>——原来"谁也没先开口"可以用两个人之间那段空出来的距离画出来。</div>
+      </div>
+    </div>
+
+    <!-- 第 2 步 -->
+    <div class="step">
+      <div class="head">
+        <div class="num">2</div>
+        <div>
+          <h2>出漫画分镜脚本：4 页 10 格</h2>
+          <div class="do">漫画的基本单位是格（panel）。接着对元宝说这句话，把上一步的画面排成一份分镜脚本。<b>我一般是 4 页 10 格。</b></div>
+        </div>
+      </div>
+      <div class="copybox">
+        <div class="label">点按钮一键复制</div>
+        <div class="code-real" id="p2">根据上面的内容制作漫画分镜脚本，大概 4 页 10 格。
+
+每一格写清：页码、格号、画面内容（人物动作与景别）、这一格要传达的情绪。情绪最重的那几格标成关键格。</div>
+        <button class="btn" type="button" onclick="copyPrompt('p2',null,this)">复制这段，发给元宝</button>
+      </div>
+      <div class="result">
+        <div class="lab">做完你会看到</div>
+        <div class="mock-input">一份 4 页 10 格的分镜表：第 1 页建立场景，第 2 页两人对视，第 3 页是关键格——<b>偶遇那一刻</b>，第 4 页收尾。每格一句话，标好了景别。</div>
+      </div>
+    </div>
+
+    <!-- 第 3 步 -->
+    <div class="step">
+      <div class="head">
+        <div class="num">3</div>
+        <div>
+          <h2>一页一页制作，关键格反复磨</h2>
+          <div class="do">按分镜一格一格让元宝出图。<b>一般到第三页的关键格时制作容易出问题——这时要反复多做几次，直到满意。</b>画不出来就换机位：让 AI 扬长避短（比如改用男主主观视角，画面里只有女主，图就做得出来了）。</div>
+        </div>
+      </div>
+      <div class="copybox">
+        <div class="label">点按钮一键复制（某一格卡住时用）</div>
+        <div class="code-real" id="p3">这一格我做不出来，画面总是不对。请给我 3 个替代机位方案：不改变这一格要传达的情绪，只换视角和构图，让画面更容易生成。每个方案给一句可以直接用的提示词。</div>
+        <button class="btn" type="button" onclick="copyPrompt('p3',null,this)">复制这段，发给元宝</button>
+      </div>
+      <div class="result">
+        <div class="lab">做完你会看到</div>
+        <div class="mock-step">
+          <span class="run">›</span> 第 1 页 3 格：完成<br>
+          <span class="run">›</span> 第 2 页 3 格：完成<br>
+          <span class="run">›</span> 第 3 页关键格：重做了 4 次，换机位后通过<br>
+          <span class="ok">✓</span> <span class="ok">4 页 10 格全部出图，漫画草稿成形</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 第 4 步 -->
+    <div class="step">
+      <div class="head">
+        <div class="num">4</div>
+        <div>
+          <h2>保存作品和发布</h2>
+          <div class="do">把满意的图在元宝里<b>保存作品并发布</b>，拿到链接发给朋友看。一部完整作品到手——你走完了一条完整的产线。</div>
+        </div>
+      </div>
+      <div class="result">
+        <div class="lab">做完你会看到</div>
+        <div class="mock-input">一个可以点开的漫画链接：4 页 10 格，从一段没人看见的小说，变成别人能刷到底的作品。<b>这就是 Hello World。</b></div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="tip">
+    <b>记住这条规律，后面能省很多力气：</b><br>AI 画不出来的格，往往正是情感最浓、对故事最关键的格。工程难度和情感浓度是正相关的——遇到难画的，别硬磕，换机位、绕着走，这是讲故事的能力。
+  </div>
+
+  <div class="foot">做出来，就是胜利 · <strong>先完整走一遍产线，再回头抠细节</strong></div>
+
+</div>
+
+<script>
+function copyPrompt(mainId, extraId, btn){
+  var main = document.getElementById(mainId).textContent.trim();
+  var extra = extraId ? document.getElementById(extraId).innerText.trim() : '';
+  var text = extra ? main + '\n\n' + extra : main;
+  function ok(){
+    btn.textContent = '已复制，去粘贴吧';
+    btn.classList.add('done');
+    setTimeout(function(){
+      btn.textContent = '复制这段，发给元宝';
+      btn.classList.remove('done');
+    }, 2500);
+  }
+  function fallback(){
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    try{ document.execCommand('copy'); ok(); }
+    catch(e){ btn.textContent = '请长按上面文字复制'; }
+    document.body.removeChild(ta);
+  }
+  if(navigator.clipboard && window.isSecureContext){
+    navigator.clipboard.writeText(text).then(ok).catch(fallback);
+  }else{ fallback(); }
+}
+</script>
+</body>
+</html>
