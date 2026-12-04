@@ -1,19 +1,33 @@
 # quanttide-profile-of-course-development
 
-课程开发档案。记录真实问题如何被一步一步分解和解决——目录结构即内容：三层展开同一个问题，每层各有用途。
+课程开发档案。记录真实问题如何被一步一步分解和解决——目录结构即内容。
 
 ## 目录结构
 
-课程按「方向 → 课节 → 步骤」三层组织：
+结构、命名与上架规则的正本在本节，改动以本节为准。
 
-- **方向**（`devops/`、`vibe-coding/`）——产品线。盘点业务版图从这层看。
-- **课节**（`lesson1-release/`）——能独立交付的最小完整单元。排课、卖课、写大纲以它为单位。
-- **步骤**（`01-update-version.json`、`03-commit.json` …）——问题分解的执行序列，按编号即顺序。做课的人照它铺内容，学的人照它一步步走。
+```
+<course>/                       # 课程，如 software-engineering
+├── README.md                   # 课程说明与课时索引，必须有
+├── index.html                  # 可选：课程关系图（生成产物，勿手改结构）
+├── hello-world.html            # 可选：入门任务——未成课时的平铺课件
+├── index.md                    # 可选：需求/规划文档，尚未成课时（如 data-engineering/）
+├── assets/                     # 可选：课程级素材
+├── phaseX-<slug>/              # 可选：阶段层（如 vibe-coding/phase1-intro），阶段内是课时
+└── lessonN-<slug>/             # 课时，N 为课时序号，课程内唯一
+    ├── index.md                # 必须：场景清单、依赖关系、验收标准（给人看）
+    ├── index.json              # 必须：机器可读，平台服务端直接加载上架
+    ├── index.html              # 课件（手写）——与课程根的关系图 index.html 不是一回事
+    ├── 0X-<slug>.md / .json    # 可选：单场景脚本与数据，e1- 前缀是预判的岔路（失败是学习内容）
+    └── *.mp4                   # 可选：演示视频，给场景配演示
+```
 
-步骤的三种文件各有消费者：`.json` 给机器（对接平台服务端 API，与 `lessonN/` 的 Markdown 按 CONTRIBUTING 的双格式工作流同步）、`.mp4` 给演示、`.md` 给「为什么这么做」。`e1-` 前缀是分解时预判的岔路——教学刻意把出错与救援做成内容，失败是学习的一部分。
+### 规则
 
-## blueprints（课程蓝图）
+- **双格式成对**：`index.md` 给人看、`index.json` 给机器吃，改一处必须同步另一处，标题、场景、步骤、验收标准保持一致。
+- **课件名统一 `index.html`**：课时目录内的课件一律叫 `index.html`（2026-12 起）；`vibe-coding/` 的 `lesson-1-plan.html` 是历史命名，待对齐，暂不迁移。
+- **上架路径**：`apps/qtcloud-course` 的 `courses.ts` 里 `material` 填本仓相对路径，站内落位 `courses/<课程目录>/lessons/<课时目录名>.html`——嵌套课时取课时目录名，平铺文件取文件名，由 `scripts/sync-material.sh` 搬运，与 `materialHref()` 同一套规则。
+- **特殊文件一行说明**：每个课程 README 列课时索引，并用一行写清本课程的非常规文件（根下的 `hello-world.html` 是入门任务、`index.html` 是关系图、`index.md` 是未成课时的文档）。
+- **阶段层可选**：课程下可按需分阶段（`phaseX-<slug>/`），不分阶段就直接 `lessonN-<slug>/`；阶段只是分组，不改变课时内部构成。
 
-已确定、未开工的课程思路，与已交付的课节分开管理：
-
-- [Git](blueprints/git.md) — 版本控制教学核心思路（已确定）
+步骤的三种文件各有消费者：`.json` 给机器（对接平台服务端 API）、`.mp4` 给演示、`.md` 给「为什么这么做」。
