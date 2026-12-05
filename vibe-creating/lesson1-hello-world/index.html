@@ -86,14 +86,15 @@
   <div class="hero">
     <span class="kicker">AI 创意课 · Hello World</span>
     <h1>完整制作你的第一部漫画</h1>
-    <p>四步把一段小说变成一部漫画草稿。工具用元宝，每步都告诉你「做完会看到什么」</p>
+    <p>五步把一段小说变成一部漫画草稿。工具用元宝，每步都告诉你「做完会看到什么」</p>
   </div>
 
   <div class="flow">
     <span class="it"><b>① 视觉化改写</b></span><span class="arw">›</span>
     <span class="it"><b>② 分镜脚本</b></span><span class="arw">›</span>
     <span class="it"><b>③ 逐格制作</b></span><span class="arw">›</span>
-    <span class="it"><b>④ 保存发布</b></span>
+    <span class="it"><b>④ 文字瘦身</b></span><span class="arw">›</span>
+    <span class="it"><b>⑤ 保存发布</b></span>
   </div>
 
   <div class="card">
@@ -175,6 +176,35 @@
     <div class="step">
       <div class="head">
         <div class="num">4</div>
+        <div>
+          <h2>文字瘦身：图不能靠文字讲故事</h2>
+          <div class="do">出完图别急着发，先强制 AI 再想一轮：<b>把画面里的文字全部遮住，故事还读得懂吗？</b>AI 默认喜欢文字配图——用字幕、旁白把故事讲掉，图只剩配图。这一步就是把它掰回来：能用画面说的，一个字都不留。</div>
+        </div>
+      </div>
+      <div class="copybox">
+        <div class="label">点按钮一键复制（4 页全部出完后用）</div>
+        <div class="code-real" id="p4">再检查一遍这 4 页 10 格的图：把画面里的文字全部遮住，故事还看得懂吗？
+
+请逐格回答，并把画面里替故事说话的文字都列出来：字幕、旁白、气泡、画面里的招牌和纸条。
+
+按这个顺序精简：
+1. 画面用动作、构图、景物就能说清的，文字直接删；
+2. 非留不可的对话，压成一句以内，只留情绪最重的那句；
+3. 删掉后看不懂的格，先给一个能顶上这句话的视觉画面方案，再重出这一格。
+
+最后给出每格精简后的文字清单和重出图的提示词。</div>
+        <button class="btn" type="button" onclick="copyPrompt('p4',null,this)">复制这段，发给元宝</button>
+      </div>
+      <div class="result">
+        <div class="lab">做完你会看到</div>
+        <div class="mock-input">一份逐格清单：10 格里 7 格的字幕被删掉，气泡压成一句——原来「谁也没先开口」，两人之间空出来的那段距离已经画出来了。<b>遮住文字再翻一遍，故事反而更清楚。</b></div>
+      </div>
+    </div>
+
+    <!-- 第 5 步 -->
+    <div class="step">
+      <div class="head">
+        <div class="num">5</div>
         <div>
           <h2>保存作品和发布</h2>
           <div class="do">把满意的图在元宝里<b>保存作品并发布</b>，拿到链接发给朋友看。一部完整作品到手——你走完了一条完整的产线。</div>
