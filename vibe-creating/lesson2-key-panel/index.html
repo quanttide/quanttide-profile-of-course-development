@@ -93,7 +93,8 @@
     <span class="it"><b>① 提供背景</b></span><span class="arw">›</span>
     <span class="it"><b>② 制作提示词</b></span><span class="arw">›</span>
     <span class="it"><b>③ 生成图片</b></span><span class="arw">›</span>
-    <span class="it"><b>④ 反推结构</b></span>
+    <span class="it"><b>④ 反推结构</b></span><span class="arw">›</span>
+    <span class="it"><b>⑤ 收焦点</b></span>
   </div>
 
   <div class="card">
@@ -192,6 +193,33 @@
       <div class="result">
         <div class="lab">做完你会看到</div>
         <div class="mock-input">AI 交给你一套公式：<b>【主体】+【场景】+【光线】+【关键动作】+【镜头】+【风格】</b>，并指出最关键的是"关键动作"和"光线"——它们决定了这张图有没有情绪。还附一个空白模板，下次换个故事直接填。这就是你的 Hello World。</div>
+      </div>
+    </div>
+
+    <!-- 第 5 步 -->
+    <div class="step">
+      <div class="head">
+        <div class="num">5</div>
+        <div>
+          <h2>收焦点：一张图只讲一件事</h2>
+          <div class="do">单张图最容易堆元素——人物、背景、招牌、光效、装饰全画上，等于什么都没说。定<b>一个</b>焦点（人物，或一个动作），其余元素都降级成陪衬：光往它身上打、别的都虚掉，画面里文字最多一句。</div>
+        </div>
+      </div>
+      <div class="copybox">
+        <div class="label">点按钮一键复制（拿到图之后用）</div>
+        <div class="code-real" id="p5">这张图一屏塞了太多信息。按「渐进式披露」重排：像拍电影一样，观众一次只看一个镜头。
+
+请只做三件事，不加新内容：
+1. 定一个焦点——一个人物或一个动作，全图只有它最重要；
+2. 其余元素降级成陪衬：光线往焦点上聚，抢眼的次要元素删掉，删不掉就压暗或虚化；
+3. 画面里的文字最多留一句。
+
+告诉我你选了哪个焦点、为什么，然后给出重画的提示词。</div>
+        <button class="btn" type="button" onclick="copyPrompt('p5',null,this)">复制这段，发给 AI</button>
+      </div>
+      <div class="result">
+        <div class="lab">做完你会看到</div>
+        <div class="mock-input">焦点只有一个：她低头的侧脸。背后的街景压暗、招牌虚化、飘落的纸片删掉——<b>原来抢戏的全退到后面去了。</b>画面文字只剩一句，反而更想知道她在想什么。</div>
       </div>
     </div>
 

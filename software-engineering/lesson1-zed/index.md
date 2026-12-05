@@ -1,21 +1,35 @@
 # 软件工程 — 课时1：开发环境搭建
 
-课时 "软件工程" 的第一个课时，包含 3 个场景（Scene），顺序推进：
+课时 "软件工程" 的第一个课时，包含 9 个场景（Scene），顺序推进：
 
 ## 场景列表
 
 | 场景 | 标题 | 描述 | 前置依赖 |
 |------|------|---------|---------|
-| Scene 1 | Zed 的安装与初始化 | 下载安装 Zed，完成主题、快捷键、插件等基础设置 | 无 |
-| Scene 2 | 注册并获取 DeepSeek 密钥 | 注册 DeepSeek 账号，生成并复制 API 密钥 | 无 |
-| Scene 3 | Zed Agent 配置 DeepSeek 密钥 | 在 Zed 的 Assistant 面板中填入密钥，验证连接可用 | Scene 1 + Scene 2 |
+| Scene 1 | 下载安装 Zed | 从 Zed 官网下载对应操作系统的安装包并完成安装 | 无 |
+| Scene 2 | 完成主题设置 | 在 Preferences → Theme 里选一个内置主题，定下长时间看代码不刺眼的配色 | Scene 1 |
+| Scene 3 | 快捷键设置 | 在 Preferences → Key Bindings 编辑 keymap.json，把常用操作改成自己顺手的键位 | Scene 1 |
+| Scene 4 | 插件设置 | 在扩展面板搜索并安装必要插件，装完确认编辑器不卡、不报错 | Scene 1 |
+| Scene 5 | 注册 DeepSeek 账号 | 在 DeepSeek 官网注册账号，完成登录 | 无 |
+| Scene 6 | 生成并复制 API 密钥 | 在 API 管理页创建一个密钥，复制保存到本地，不提交到任何仓库 | Scene 5 |
+| Scene 7 | 在 Zed 的 Assistant 面板中填入密钥 | 打开 Assistant 面板，把密钥填进模型配置 | Scene 6 + Scene 1 |
+| Scene 8 | 验证连接可用 | 发一条消息给模型，收到回复即算打通 | Scene 7 |
+| Scene 9 | 整理上手路径（一屏一件事） | 把这 8 步整理成一张单页指引：一屏一步、一步一个动作，「做完你会看到什么」写在同一屏，报错时的备选方案收在下面 | Scene 8 |
 
 ## 场景关系
 
 ```mermaid
 flowchart LR
-    s1[Scene 1<br>Zed安装与初始化] --> s3[Scene 3<br>Zed Agent配置密钥]
-    s2[Scene 2<br>注册并获取密钥] --> s3
+    s1[Scene 1<br>下载安装 Zed] --> s2[Scene 2<br>主题设置]
+    s1 --> s3[Scene 3<br>快捷键设置]
+    s1 --> s4[Scene 4<br>插件设置]
+    s5[Scene 5<br>注册 DeepSeek] --> s6[Scene 6<br>生成密钥]
+    s2 --> s7[Scene 7<br>填入密钥]
+    s3 --> s7
+    s4 --> s7
+    s6 --> s7
+    s7 --> s8[Scene 8<br>验证连接可用]
+    s8 --> s9[Scene 9<br>整理上手路径<br>一屏一件事]
 ```
 
 每个场景录制一段短视频，学员按序观看并操作。场景走完后按验收标准自检，全部通过即完成本课时。
@@ -26,5 +40,6 @@ flowchart LR
 
 1. 在 Zed 的 Assistant 面板向 DeepSeek 发送消息并收到模型回复
 2. API 密钥只保存在本地，未提交到任何公开仓库
+3. 上手路径整理成单页指引：一屏一步，照着走不用回翻
 
 未通过时回到对应场景的异常分支排查；连续两次失败可求助助教。
