@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>办公 — 课时4：出改动建议，算三档区间</title>
+<style>
+  :root { --ink:#1f2328; --ink-soft:#59636e; --line:#e3e6e8; --bg:#fbfaf7; --card:#fff; --accent:#e1582b; --gold:#b39a63; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font-family:"PingFang SC","Microsoft YaHei",system-ui,sans-serif; line-height:1.75; }
+  main { max-width:44rem; margin:0 auto; padding:1.6rem 1.1rem 3rem; }
+  .kicker { font-size:.78rem; letter-spacing:.12em; color:var(--gold); }
+  h1 { margin:.4rem 0 .6rem; font-size:1.55rem; line-height:1.35; }
+  .lede { margin:0 0 1.4rem; padding:0 0 1rem; border-bottom:1px solid var(--line); color:var(--ink-soft); font-size:.95rem; }
+  h2 { margin:1.8rem 0 .8rem; font-size:.82rem; letter-spacing:.14em; color:var(--gold); }
+  .step { background:var(--card); border:1px solid var(--line); border-radius:.9rem; padding:1rem 1.05rem; margin-bottom:.8rem; }
+  .step h3 { margin:0 0 .35rem; font-size:1rem; }
+  .step h3 span { color:var(--accent); margin-right:.4rem; }
+  .do { margin:0 0 .7rem; color:var(--ink-soft); font-size:.9rem; }
+  .copy { margin:.6rem 0; }
+  .copy .label { display:block; font-size:.78rem; color:var(--gold); margin-bottom:.3rem; }
+  pre { margin:0; padding:.75rem .85rem; background:#f6f4ee; border:1px solid var(--line); border-radius:.5rem; white-space:pre-wrap; word-break:break-word; font-size:.84rem; line-height:1.7; }
+  button { margin-top:.4rem; padding:.3rem .8rem; font-size:.78rem; border:1px solid var(--line); border-radius:999px; background:#fff; color:var(--ink-soft); }
+  .exc { margin:.6rem 0 0; font-size:.84rem; color:var(--ink-soft); }
+  .exc b { color:#a2957a; }
+  .accept { background:var(--card); border:1px solid var(--line); border-radius:.9rem; padding:1rem 1.05rem; }
+  .accept ul { margin:.3rem 0 .6rem; padding-left:1.1rem; font-size:.88rem; }
+  .accept .meta { font-size:.82rem; color:var(--ink-soft); }
+  .tip { margin:1.2rem 0 0; padding:.8rem 1rem; background:#fbf8f2; border:1px dashed var(--gold); border-radius:.7rem; font-size:.88rem; }
+  footer { margin-top:1.6rem; font-size:.82rem; color:var(--ink-soft); border-top:1px solid var(--line); padding-top:1rem; }
+</style>
+</head>
+<body>
+<main>
+  <p class="kicker">办公 · 第 4 课</p>
+  <h1>出改动建议，算三档区间</h1>
+  <p class="lede">把前三课拼成一份能上会的建议：领约束卡（三次改动以内、不许加新玩法、广告次数上限、不许诱导、只用公开数据），按同类证据选改动，搭出收益算式（日活×局数×广告位×展示率×eCPM÷1000）逐项标出处，代入第 3 课的三档日活算出三档区间，并把最坏那档写在第一屏、附待核清单。</p>
+  <h2>步骤</h2>
+<div class="step"><h3><span>1</span>领约束卡</h3><p class="do">三次改动以内、不许加新玩法、每天广告次数有上限、不许诱导误点、只用公开数据。条目由教师给，不许自己放宽。</p><div class="copy"><span class="label">复制这段，发给 AI</span><pre>我在做一份小游戏广告改动的收益测算，只能用公开数据。请帮我检查这份算式的完整性：收益 = 日活 × 局数 × 广告位次数 × 展示率 × eCPM ÷ 1000。告诉我每一项常见的误差有多大、哪几项我最可能高估、以及业界通常怎么表述这类测算的不确定性。不要替我填数字。</pre><button type="button" data-copy>复制</button></div><p class="exc"><b>想改的改动超出三次</b>：按「收益/打扰」排序只留三条；其余的写进下一轮清单，不塞进这一份。</p></div>
+<div class="step"><h3><span>2</span>选改动并写清为什么</h3><p class="do">从第 1、2 课挑改动，每条对得上一张截图或一条同类证据；说不出来源的不许进方案。</p><p class="exc"><b>证据对不上改动</b>：回第 1、2 课的对照卡重找；找不到就换一条改动，不要用「应该有用」凑。</p></div>
+<div class="step"><h3><span>3</span>搭算式</h3><p class="do">收益 = 日活 × 局数 × 广告位次数 × 展示率 × eCPM ÷ 1000。每一项标出处，拿不到出处的标「公开推断」或「行业参考」。</p><p class="exc"><b>某一项完全无从下手</b>：留空并把它写进待核清单——宁可缺一项，不要拍一个数填上。</p></div>
+<div class="step"><h3><span>4</span>算三档区间</h3><p class="do">把第 3 课的三档日活代进去，得出悲观／中位／乐观三档收益区间；写清乐观档需要什么条件成立。</p><p class="exc"><b>三档算出来几乎没差</b>：说明真正的不确定性不在日活；回去检查展示率与 eCPM 的区间，把最不确定那项换成极值再算。</p></div>
+<div class="step"><h3><span>5</span>写最坏档与待核清单</h3><p class="do">什么情况下这笔改动不划算，这句话写进第一屏；待核清单列清要问谁的数。</p><p class="exc"><b>不敢写最坏档</b>：换位想：如果这改动只在乐观档成立，投资人一定问得出来。先自己说出来，比被人问出来强。</p></div>
+  <h2>验收标准</h2>
+  <div class="accept">
+    <ul>
+      <li>约束卡逐条合规，无新增玩法、无诱导设计</li>
+      <li>每条改动都对应一张截图或一条同类证据</li>
+      <li>算式每一项有出处或明确标注推断／参考</li>
+      <li>三档区间齐全，最坏档写在第一屏</li>
+      <li>待核清单写明哪个数、问谁</li>
+    </ul>
+    <p class="meta">怎么验：real-world　不合格：退回 Scene 3：算式里有一项是自己拍的，整份测算作废重算</p>
+  </div>
+  <p class="tip">算式里有一项是自己拍的，整份测算不可信。</p>
+  <footer>总裁交的不是决心，是一个能被别人复算的数。</footer>
+</main>
+<script>
+document.querySelectorAll('button[data-copy]').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var t = b.parentElement.querySelector('pre').innerText
+    navigator.clipboard.writeText(t).then(function () { b.textContent = '已复制' })
+  })
+})
+</script>
+</body>
+</html>
