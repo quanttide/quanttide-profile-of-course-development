@@ -26,7 +26,7 @@
 
 - **双格式成对**：`index.md` 给人看、`index.json` 给机器吃，改一处必须同步另一处，标题、场景、步骤、验收标准保持一致。
 - **课件名统一 `index.html`**：课时目录内的课件一律叫 `index.html`（2026-12 起）；`vibe-coding/` 的 `lesson-1-plan.html` 是历史命名，待对齐，暂不迁移。
-- **上架路径**：`apps/qtcloud-course` 的 `courses.ts` 里 `material` 填本仓相对路径，站内落位 `courses/<课程目录>/lessons/<课时目录名>.html`——嵌套课时取课时目录名，平铺文件取文件名，由 `scripts/sync-material.sh` 搬运，与 `materialHref()` 同一套规则。
+- **上架路径**：`apps/qtcloud-course/src/lite/src/courses.ts` 里 `material` 填本仓相对路径，站内落位 `courses/<课程目录>/lessons/<课时目录名>.html`——嵌套课时取课时目录名，平铺文件取文件名，由 `scripts/sync-material.sh` 搬运，与 `materialHref()` 同一套规则。
 - **特殊文件一行说明**：每个课程 README 列课时索引，并用一行写清本课程的非常规文件（根下的 `hello-world.html` 是入门任务、`index.html` 是关系图、`index.md` 是未成课时的文档）。
 - **阶段层可选**：课程下可按需分阶段（`phaseX-<slug>/`），不分阶段就直接 `lessonN-<slug>/`；阶段只是分组，不改变课时内部构成。
 
