@@ -30,7 +30,7 @@
 - [vibe-coding/](vibe-coding/)：氛围编程课程（课时1：WorkBuddy）。
 - [vibe-working/](vibe-working/)：氛围工作课程（占位，待补课时）。
 - [vibe-creating/](vibe-creating/)：氛围创作课程（课时1 完整制作第一部漫画、课时2 关键格）。
-- [vibe-writing/](vibe-writing/)：氛围写作课程（Phase1 从短篇小说起步，教「叙事」；课时待建，规划见 index.md）。
+- [vibe-writing/](vibe-writing/)：氛围写作课程，通识段（大一）（Phase1 从短篇小说起步，教「叙事」；课时待建，规划见 index.md）。
 - [course-development/](course-development/)：课程研发课件（原 vibe-teaching，不再单开氛围教学课程）。
 - [career-development/](career-development/)：职业发展课程（入门任务 hello-world.html，生产实习的前置）。
 - [production-internship/](production-internship/)：生产实习课程（课时1 第二大脑、课时2 版本发布）。
