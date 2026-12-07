@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#6b4423">
+<title>AI 创意课 — 课时2.1：展示而非告知 · 从头讲一个故事</title>
+<style>
+  :root{
+    --coffee:#6b4423; --caramel:#b4793a; --accent:#a8562f; --gold:#b4793a;
+    --cream:#fffdf8; --ink:#3a271c; --sub:#8a7358; --green:#3f8c63;
+    --paper:#fffdf8; --night:#2f261c;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  body{
+    min-height:100vh;min-height:100dvh;
+    background:linear-gradient(170deg,#f6e8d2 0%,#efe0c8 48%,#e2cdae 100%);
+    background-attachment:fixed;
+    font-family:"PingFang SC","Microsoft YaHei","Noto Serif CJK SC",serif;
+    color:var(--ink);padding:22px 14px 44px;line-height:1.7;
+  }
+  .wrap{max-width:600px;margin:0 auto}
+
+  .hero{text-align:center;padding:12px 6px 24px}
+  .kicker{display:inline-block;font-size:12px;letter-spacing:.18em;color:var(--accent);
+    border:1px solid rgba(168,86,47,.4);border-radius:999px;padding:5px 14px;margin-bottom:14px;font-weight:800}
+  .hero h1{font-size:28px;line-height:1.35;margin:0 0 8px;font-weight:900;color:var(--coffee)}
+  .hero p{margin:0;font-size:14px;color:var(--sub)}
+
+  .flow{display:flex;align-items:center;gap:5px;background:var(--paper);border:1px solid rgba(107,68,35,.14);
+    border-radius:12px;padding:11px 12px;margin-bottom:14px;flex-wrap:wrap;justify-content:center;
+    box-shadow:0 3px 14px rgba(107,68,35,.06)}
+  .flow .it{font-size:11.5px;color:#a08a6f;white-space:nowrap}
+  .flow .it b{font-weight:700}
+  .flow .arw{color:#c9b49a;font-size:13px}
+
+  .card{background:var(--cream);border-radius:20px;padding:4px 18px;
+    box-shadow:0 16px 40px rgba(107,68,35,.18);margin-bottom:14px}
+
+  .step{padding:18px 2px;border-bottom:1px dashed rgba(138,111,92,.28)}
+  .step:last-child{border-bottom:none}
+  .head{display:flex;gap:12px;align-items:flex-start}
+  .num{flex:0 0 34px;height:34px;border-radius:50%;background:var(--caramel);color:#fff;
+    font-weight:800;font-size:18px;display:flex;align-items:center;justify-content:center;
+    box-shadow:0 4px 0 #8c5a2a;font-family:sans-serif}
+  .head h2{font-size:17.5px;margin:1px 0 5px;font-weight:900;color:var(--coffee)}
+  .head .do{font-size:13.5px;color:var(--sub);line-height:1.65}
+  .head .do b{color:var(--accent)}
+
+  .result{margin:13px 0 0 46px;background:#fff;border:1px solid rgba(138,111,92,.18);
+    border-left:4px solid var(--gold);border-radius:10px;padding:12px 13px}
+  .result .lab{font-size:11px;font-weight:800;letter-spacing:.05em;color:#b07d1f;margin-bottom:8px}
+  .mock-input{background:#faf3e6;border:1px solid #e8d9c1;border-radius:8px;
+    padding:10px 12px;font-size:13px;color:#5a4634;line-height:1.7}
+  .mock-input .q{color:var(--accent);font-weight:700}
+  .mock-step{font-size:12.5px;color:#6b5a48;line-height:1.95;font-family:"SFMono-Regular",Consolas,monospace}
+  .mock-step .run{color:var(--caramel)}
+  .mock-step .ok{color:var(--green);font-weight:700}
+  .mock-step .cut{color:#a8562f;text-decoration:line-through}
+
+  .copybox{margin-top:12px;background:#fff;border:2px dashed var(--caramel);border-radius:12px;padding:13px}
+  .copybox .label{font-size:12px;color:var(--accent);font-weight:800;margin-bottom:9px}
+  .code-real{background:var(--night);color:#f3e7d2;border-radius:10px;padding:12px 13px;
+    font-size:12.8px;line-height:1.8;white-space:pre-wrap;word-break:break-word;
+    font-family:"PingFang SC","Microsoft YaHei",monospace;max-height:230px;overflow:auto}
+  .btn{display:block;width:100%;margin-top:11px;border:none;border-radius:11px;
+    background:var(--caramel);color:#fff;font-size:15px;font-weight:800;padding:12px;
+    cursor:pointer;box-shadow:0 5px 0 #8c5a2a;transition:transform .08s,box-shadow .08s}
+  .btn:active{transform:translateY(4px);box-shadow:0 1px 0 #8c5a2a}
+  .btn.done{background:var(--green);box-shadow:0 5px 0 #2f7a4b}
+
+  .tip{background:rgba(255,255,255,.55);border:1px solid rgba(107,68,35,.12);border-radius:14px;
+    padding:14px 16px;color:#5a4634;font-size:13px;line-height:1.7;margin-top:4px}
+  .tip b{color:var(--accent)}
+  .foot{text-align:center;color:#a08a6f;font-size:12.5px;margin-top:24px;line-height:1.8}
+  .foot strong{color:var(--coffee)}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="hero">
+    <span class="kicker">AI 创意课 · 阶段 2 实战</span>
+    <h1>展示，而非告知</h1>
+    <p>前两课把别人的小说变成画面。这一课自己从头讲一个故事，并且只靠画面讲</p>
+  </div>
+
+  <div class="flow">
+    <span class="it"><b>① 找人类作品</b></span><span class="arw">›</span>
+    <span class="it"><b>② AI 画同一件事</b></span><span class="arw">›</span>
+    <span class="it"><b>③ 划掉多余告知</b></span><span class="arw">›</span>
+    <span class="it"><b>④ 从头讲故事</b></span><span class="arw">›</span>
+    <span class="it"><b>⑤ 只留展示</b></span><span class="arw">›</span>
+    <span class="it"><b>⑥ 拼四格发布</b></span>
+  </div>
+
+  <div class="card">
+
+    <!-- 第 1 步 -->
+    <div class="step">
+      <div class="head">
+        <div class="num">1</div>
+        <div>
+          <h2>找一件「不说话也读得懂」的人类作品</h2>
+          <div class="do">挑一张或一页人类画作，把画面里的全部文字遮住，看你还能不能读出人物处境与情绪。<b>读得出来，它才有资格当尺子。</b></div>
+        </div>
+      </div>
+      <div class="result">
+        <div class="lab">做完你会看到</div>
+        <div class="mock-input">雨天公交站，一个人撑伞站着，脚边一束花。遮住字你也知道：<b>他在等人，而且他等的人大概不会来。</b>你记下这一件：一张图能自己说清「等一个不会来的人」。</div>
+      </div>
+    </div>
+
+    <!-- 第 2 步 -->
+    <div class="step">
+      <div class="head">
+        <div class="num">2</div>
+        <div>
+          <h2>让 AI 画同一件事，看它塞了多少解释</h2>
+          <div class="do">把同一件事交给 AI 出图，出完<b>把它自带的旁白、标签、字幕、说明一条不漏抄下来</b>——那份清单就是「多余的告知」。</div>
+        </div>
+      </div>
+      <div class="copybox">
+        <div class="label">点按钮一键复制</div>
+        <div class="code-real" id="p2">把下面这件事画成一张漫画分镜，只用画面：一个人在雨天的公交站等一个不会来的人，脚边放着花。不要写旁白、不要加标签，也不要写说明文字。</div>
+        <button class="btn" type="button" onclick="copyPrompt('p2',this)">复制这段，发给 AI</button>
+      </div>
+      <div class="result">
+        <div class="lab">做完你会看到</div>
+        <div class="mock-step">
+          AI 交上来的图旁边，多出这些东西：<br>
+          <span class="run">›</span> #孤独 #等待 #失落<br>
+          <span class="run">›</span> 「他很孤独」「等了很久了」<br>
+          <span class="run">›</span> 「雨代表悲伤」<br>
+          <span class="run">›</span> 页脚一行：「他在等一个不会来的人」<br>
+          <span class="ok">✓</span> <span class="ok">画面一模一样，只是它替你把结论说了</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 第 3 步 -->
+    <div class="step">
+      <div class="head">
+        <div class="num">3</div>
+        <div>
+          <h2>逐条划掉多余的告知</h2>
+          <div class="do">一条条问：<b>删掉后读者还读不读得懂？</b>读得懂就划掉，并写下替代它的视觉动作；划完读不通的那条才留，还要写清为什么删不掉。</div>
+        </div>
+      </div>
+      <div class="copybox">
+        <div class="label">点按钮一键复制（找个只看图的人，或让 AI 当读者）</div>
+        <div class="code-real" id="p3">只看这张图、不看任何文字，告诉我：这个人在做什么、他心里大概是什么状态？如果你有哪一处要靠猜，直接说猜不出来。</div>
+        <button class="btn" type="button" onclick="copyPrompt('p3',this)">复制这段，发给 AI</button>
+      </div>
+      <div class="result">
+        <div class="lab">做完你会看到</div>
+        <div class="mock-step">
+          <span class="cut">他很孤独</span> → 删：空站台只他一人，伞歪着，没在遮自己<br>
+          <span class="cut">等了很久了</span> → 删：地上两个烟头，积水里泡着的纸杯<br>
+          <span class="cut">雨代表悲伤</span> → 删：这句本来就不是画面里的事<br>
+          <span class="cut">他在等一个不会来的人</span> → 删：花没人接，花瓣被打落一片<br>
+          <span class="ok">✓</span> <span class="ok">四条全删得掉——原来一个字都不需要</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 第 4 步 -->
+    <div class="step">
+      <div class="head">
+        <div class="num">4</div>
+        <div>
+          <h2>从头讲一个故事</h2>
+          <div class="do">这一课不再有现成原文：<b>自己定人物、情境、一个转折</b>（谁、在哪、哪一刻变了）。按格排出 4 页 10 格分镜，每格只写看得见的动作，情绪最重的几格标成关键格。</div>
+        </div>
+      </div>
+      <div class="copybox">
+        <div class="label">点按钮一键复制（拿分镜去问 AI）</div>
+        <div class="code-real" id="p4">帮我检查这份分镜：每一格是不是都写成了看得见的动作？凡是心理活动、回忆、说不出口的对话，给我一个能用动作、物件或构图暗示的替代方案。</div>
+        <button class="btn" type="button" onclick="copyPrompt('p4',this)">复制这段，发给 AI</button>
+      </div>
+      <div class="result">
+        <div class="lab">做完你会看到</div>
+        <div class="mock-input">写「她有点心动」的格被改成「她递毛巾的手停了一下，手指碰到他的」——<b>同一个意思，但这下画面里有了。</b></div>
+      </div>
+    </div>
+
+    <!-- 第 5 步 -->
+    <div class="step">
+      <div class="head">
+        <div class="num">5</div>
+        <div>
+          <h2>逐格出图，只留展示</h2>
+          <div class="do">按分镜一页页出图，关键格反复磨、画不出就换机位。出完逐格自检：<b>遮住画面里的字，这一格还说得清吗？</b>说不清就补一个视觉动作再重出，别把旁白加回来。</div>
+        </div>
+      </div>
+      <div class="result">
+        <div class="lab">做完你会看到</div>
+        <div class="mock-input">第三页原来靠一句旁白才讲清「她先认出他」，现在换成她抬眼看他的特写＋手里攥紧的旧照片——<b>遮住字也读得通。</b></div>
+      </div>
+    </div>
+
+    <!-- 第 6 步 -->
+    <div class="step">
+      <div class="head">
+        <div class="num">6</div>
+        <div>
+          <h2>拼成四格，发出去</h2>
+          <div class="do">按 <b>人类作品 → AI 作品 → 划掉多余告知 → 我们的漫画</b> 四格拼成一页，让四格自己把这个道理讲完；发到任一平台，拿到链接。</div>
+        </div>
+      </div>
+      <div class="result">
+        <div class="lab">做完你会看到</div>
+        <div class="mock-step">
+          第一格：人类作品，一个字都没有<br>
+          第二格：AI 作品，堆着 #孤独／「雨代表悲伤」／页脚那句结论<br>
+          第三格：这几条被划掉，只剩一只把标签划走的手<br>
+          <span class="ok">✓</span> <span class="ok">第四格：自己的漫画贴上去，全图只留一句「把解释留给观众」</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="tip">
+    <b>为什么四格是这个顺序？</b><br>人类作品先立标准——它证明「不解释也读得懂」是真的；AI 作品露馅——它把情绪直接写在画面上；第三格划掉，是这一课真正的动作；第四格才是你的回答。<b>解释是作者的不自信，不是读者的需要。</b>
+  </div>
+
+  <div class="foot">展示，而非告知 · <strong>把解释留给观众</strong></div>
+
+</div>
+
+<script>
+function copyPrompt(mainId, btn){
+  var text = document.getElementById(mainId).textContent.trim();
+  function ok(){
+    var original = btn.textContent;
+    btn.textContent = '已复制，去粘贴吧';
+    btn.classList.add('done');
+    setTimeout(function(){
+      btn.textContent = original;
+      btn.classList.remove('done');
+    }, 2500);
+  }
+  function fallback(){
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    try{ document.execCommand('copy'); ok(); }
+    catch(e){ btn.textContent = '请长按上面文字复制'; }
+    document.body.removeChild(ta);
+  }
+  if(navigator.clipboard && window.isSecureContext){
+    navigator.clipboard.writeText(text).then(ok).catch(fallback);
+  }else{ fallback(); }
+}
+</script>
+</body>
+</html>
