@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#6b4423">
+<title>AI 创意课 — 课时2.2：从一个情绪出发 · 发散、指认、展开</title>
+<style>
+  :root{
+    --coffee:#6b4423; --caramel:#b4793a; --accent:#a8562f; --gold:#b4793a;
+    --cream:#fffdf8; --ink:#3a271c; --sub:#8a7358; --green:#3f8c63;
+    --paper:#fffdf8; --night:#2f261c;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  body{
+    min-height:100vh;min-height:100dvh;
+    background:linear-gradient(170deg,#f6e8d2 0%,#efe0c8 48%,#e2cdae 100%);
+    background-attachment:fixed;
+    font-family:"PingFang SC","Microsoft YaHei","Noto Serif CJK SC",serif;
+    color:var(--ink);padding:22px 14px 44px;line-height:1.7;
+  }
+  .wrap{max-width:600px;margin:0 auto}
+
+  .hero{text-align:center;padding:12px 6px 24px}
+  .kicker{display:inline-block;font-size:12px;letter-spacing:.18em;color:var(--accent);
+    border:1px solid rgba(168,86,47,.4);border-radius:999px;padding:5px 14px;margin-bottom:14px;font-weight:800}
+  .hero h1{font-size:28px;line-height:1.35;margin:0 0 8px;font-weight:900;color:var(--coffee)}
+  .hero p{margin:0;font-size:14px;color:var(--sub)}
+
+  .flow{display:flex;align-items:center;gap:5px;background:var(--paper);border:1px solid rgba(107,68,35,.14);
+    border-radius:12px;padding:11px 12px;margin-bottom:14px;flex-wrap:wrap;justify-content:center;
+    box-shadow:0 3px 14px rgba(107,68,35,.06)}
+  .flow .it{font-size:11.5px;color:#a08a6f;white-space:nowrap}
+  .flow .it b{font-weight:700}
+  .flow .arw{color:#c9b49a;font-size:13px}
+
+  .card{background:var(--cream);border-radius:20px;padding:4px 18px;
+    box-shadow:0 16px 40px rgba(107,68,35,.18);margin-bottom:14px}
+
+  .step{padding:18px 2px;border-bottom:1px dashed rgba(138,111,92,.28)}
+  .step:last-child{border-bottom:none}
+  .head{display:flex;gap:12px;align-items:flex-start}
+  .num{flex:0 0 34px;height:34px;border-radius:50%;background:var(--caramel);color:#fff;
+    font-weight:800;font-size:18px;display:flex;align-items:center;justify-content:center;
+    box-shadow:0 4px 0 #8c5a2a;font-family:sans-serif}
+  .head h2{font-size:17.5px;margin:1px 0 5px;font-weight:900;color:var(--coffee)}
+  .head .do{font-size:13.5px;color:var(--sub);line-height:1.65}
+  .head .do b{color:var(--accent)}
+
+  .result{margin:13px 0 0 46px;background:#fff;border:1px solid rgba(138,111,92,.18);
+    border-left:4px solid var(--gold);border-radius:10px;padding:12px 13px}
+  .result .lab{font-size:11px;font-weight:800;letter-spacing:.05em;color:#b07d1f;margin-bottom:8px}
+  .mock-input{background:#faf3e6;border:1px solid #e8d9c1;border-radius:8px;
+    padding:10px 12px;font-size:13px;color:#5a4634;line-height:1.7}
+  .mock-input .q{color:var(--accent);font-weight:700}
+  .mock-step{font-size:12.5px;color:#6b5a48;line-height:1.95;font-family:"SFMono-Regular",Consolas,monospace}
+  .mock-step .run{color:var(--caramel)}
+  .mock-step .ok{color:var(--green);font-weight:700}
+
+  .copybox{margin-top:12px;background:#fff;border:2px dashed var(--caramel);border-radius:12px;padding:13px}
+  .copybox .label{font-size:12px;color:var(--accent);font-weight:800;margin-bottom:9px}
+  .code-real{background:var(--night);color:#f3e7d2;border-radius:10px;padding:12px 13px;
+    font-size:12.8px;line-height:1.8;white-space:pre-wrap;word-break:break-word;
+    font-family:"PingFang SC","Microsoft YaHei",monospace;max-height:230px;overflow:auto}
+  .btn{display:block;width:100%;margin-top:11px;border:none;border-radius:11px;
+    background:var(--caramel);color:#fff;font-size:15px;font-weight:800;padding:12px;
+    cursor:pointer;box-shadow:0 5px 0 #8c5a2a;transition:transform .08s,box-shadow .08s}
+  .btn:active{transform:translateY(4px);box-shadow:0 1px 0 #8c5a2a}
+  .btn.done{background:var(--green);box-shadow:0 5px 0 #2f7a4b}
+
+  .tip{background:rgba(255,255,255,.55);border:1px solid rgba(107,68,35,.12);border-radius:14px;
+    padding:14px 16px;color:#5a4634;font-size:13px;line-height:1.7;margin-top:4px}
+  .tip b{color:var(--accent)}
+  .foot{text-align:center;color:#a08a6f;font-size:12.5px;margin-top:24px;line-height:1.8}
+  .foot strong{color:var(--coffee)}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="hero">
+    <span class="kicker">AI 创意课 · 阶段 2</span>
+    <h1>从一个情绪出发</h1>
+    <p>上一课把 AI 的解释划掉。这一课让它先给你十种画法，再收成一篇</p>
+  </div>
+
+  <div class="flow">
+    <span class="it"><b>① 一句原则</b></span><span class="arw">›</span>
+    <span class="it"><b>② 先判俗套</b></span><span class="arw">›</span>
+    <span class="it"><b>③ 指认展开</b></span><span class="arw">›</span>
+    <span class="it"><b>④ 换载体</b></span><span class="arw">›</span>
+    <span class="it"><b>⑤ 批量出图</b></span><span class="arw">›</span>
+    <span class="it"><b>⑥ 补自己的事</b></span>
+  </div>
+
+  <div class="card">
+
+    <!-- 第 1 步 -->
+    <div class="step">
+      <div class="head">
+        <div class="num">1</div>
+        <div>
+          <h2>一句话下四件事</h2>
+          <div class="do">主题、一条元原则、数量区间、「不同」——全塞进一句话。<b>原则只讲这一次</b>，后面所有指令都不再解释情绪该怎么画。</div>
+        </div>
+      </div>
+      <div class="copybox">
+        <div class="label">点按钮一键复制</div>
+        <div class="code-real" id="p1">你会如何使用漫画表达孤独感？遵循展示而非告知的原则，展示 5-10 种不同的方式。</div>
+        <button class="btn" type="button" onclick="copyPrompt('p1',this)">复制这段，发给 AI</button>
+      </div>
+      <div class="result">
+        <div class="lab">做完你会看到</div>
+        <div class="mock-input">十条候选，每条一句话：雨天窗前、烟头堆满的烟灰缸、空着的对面座位、深夜手机荧光照脸、便利店一个人吃关东煮……<b>一条都没解释情绪，但你知道他在说什么。</b></div>
+      </div>
+    </div>
+
+    <!-- 第 2 步 -->
+    <div class="step">
+      <div class="head">
+        <div class="num">2</div>
+        <div>
+          <h2>先判断这十种是不是俗套</h2>
+          <div class="do">逐条分类：哪些是<b>把「他很孤独」换成符号</b>（下雨、烟、空椅子）——形式上守住了展示，读者照样只读出一种答案。用它们缩小范围，但别挑最好看的那条当答案。</div>
+        </div>
+      </div>
+      <div class="result">
+        <div class="lab">做完你会看到</div>
+        <div class="mock-input">十条里七条是符号清单，只有两三条带着<b>一个人的具体动作</b>（把伞往旁边挪了挪、擦掉桌上的水渍再放下杯子）。剩下的范围一下就小了。</div>
+      </div>
+    </div>
+
+    <!-- 第 3 步 -->
+    <div class="step">
+      <div class="head">
+        <div class="num">3</div>
+        <div>
+          <h2>指认 + 展开</h2>
+          <div class="do">用序号指认一张，再给一个动词，整句就五个字：<b>「第四张 展开故事」</b>。颗粒度从单张画面升到短篇，不要重写描述。</div>
+        </div>
+      </div>
+      <div class="copybox">
+        <div class="label">点按钮一键复制（记得改成你选的那张）</div>
+        <div class="code-real" id="p3">第四张 展开故事</div>
+        <button class="btn" type="button" onclick="copyPrompt('p3',this)">复制这段，发给 AI</button>
+      </div>
+      <div class="result">
+        <div class="lab">做完你会看到</div>
+        <div class="mock-input">那张图变成了三幕：他坐下 → 掏出手机又放回去 → 起身时把椅子推回原位。<b>你只说了五个字。</b></div>
+      </div>
+    </div>
+
+    <!-- 第 4 步 -->
+    <div class="step">
+      <div class="head">
+        <div class="num">4</div>
+        <div>
+          <h2>换载体，只放宽一个自由度</h2>
+          <div class="do">复用同一句式换子主题，只新允许「少量文字」，其余约束不动——<b>看画面质量掉不掉。</b></div>
+        </div>
+      </div>
+      <div class="copybox">
+        <div class="label">点按钮一键复制</div>
+        <div class="code-real" id="p4">换 5-10 种不同的方式表达独自用餐。可以适当加入少量对话和旁白。</div>
+        <button class="btn" type="button" onclick="copyPrompt('p4',this)">复制这段，发给 AI</button>
+      </div>
+      <div class="result">
+        <div class="lab">做完你会看到</div>
+        <div class="mock-input">一放开文字，画面上立刻多出「一个人也挺好」「习惯了吧」——<b>那不是画出来的，是说出来的。</b>把对话压回一句，图反而更狠。</div>
+      </div>
+    </div>
+
+    <!-- 第 5 步 -->
+    <div class="step">
+      <div class="head">
+        <div class="num">5</div>
+        <div>
+          <h2>批量出图，挑最有感觉的一篇</h2>
+          <div class="do">极简指令把文字方案全转成图，出完再指认一篇深入：<b>「第七章我最有感觉。深入这篇的故事设定，讲 5-10 种不同的故事」</b>。</div>
+        </div>
+      </div>
+      <div class="result">
+        <div class="lab">做完你会看到</div>
+        <div class="mock-step">
+          <span class="run">›</span> 十条方案 → 十张图<br>
+          <span class="run">›</span> 第七章被指认 → 展开出三个不同的走向<br>
+          <span class="ok">✓</span> <span class="ok">你从头到尾只做了两件事：指认、说「展开」</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 第 6 步 -->
+    <div class="step">
+      <div class="head">
+        <div class="num">6</div>
+        <div>
+          <h2>补上自己的经历</h2>
+          <div class="do">候选再好也普遍缺故事感——<b>因为它们不是你的。</b>把一件亲身经历过的、当时没说出口的小事写进某一篇重出，这一篇才立得住。</div>
+        </div>
+      </div>
+      <div class="copybox">
+        <div class="label">点按钮一键复制（换成你自己的那件事）</div>
+        <div class="code-real" id="p6">把这一条改成我亲身经历过的事：我一个人在食堂吃饭，隔壁桌的声音突然让我发现自己一直在听别人的对话。不要写我的心理活动，只写动作和画面。</div>
+        <button class="btn" type="button" onclick="copyPrompt('p6',this)">复制这段，发给 AI</button>
+      </div>
+      <div class="result">
+        <div class="lab">做完你会看到</div>
+        <div class="mock-input">画面变成：筷子停在半空、视线落在隔壁桌的碗沿、自己的汤已经凉了。<b>没有一句「孤独」，但看的人会停一下。</b></div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="tip">
+    <b>两课的判据正好一对。</b><br>上一课问「删完还读不读得懂」；这一课问「十种里有几种能让不同的人读出不同答案」——十个读者读出一条，还是告知；读出十条，才算展示。
+  </div>
+
+  <div class="foot">一条原则，N 种不同，指认 + 展开 · <strong>故事感来自你自己那件事</strong></div>
+
+</div>
+
+<script>
+function copyPrompt(mainId, btn){
+  var text = document.getElementById(mainId).textContent.trim();
+  function ok(){
+    var original = btn.textContent;
+    btn.textContent = '已复制，去粘贴吧';
+    btn.classList.add('done');
+    setTimeout(function(){
+      btn.textContent = original;
+      btn.classList.remove('done');
+    }, 2500);
+  }
+  function fallback(){
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    try{ document.execCommand('copy'); ok(); }
+    catch(e){ btn.textContent = '请长按上面文字复制'; }
+    document.body.removeChild(ta);
+  }
+  if(navigator.clipboard && window.isSecureContext){
+    navigator.clipboard.writeText(text).then(ok).catch(fallback);
+  }else{ fallback(); }
+}
+</script>
+</body>
+</html>
