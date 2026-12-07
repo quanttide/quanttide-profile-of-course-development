@@ -9,3 +9,4 @@ AI 创意课：把文字变成作品。核心思想是「展示而非告知」�
 | [lesson3-readers](lesson3-readers/) | index.html | 拿出去：找三位身份不同的读者只问三问，记原话、取交集、改一轮重发 |
 | [phase2-realworld/lesson1-show-not-tell](phase2-realworld/lesson1-show-not-tell/) | index.html | 2.1 展示而非告知：人类作品 → AI 作品 → 划掉多余告知 → 我们的漫画，故事自己从头编 |
 | [phase2-realworld/lesson2-emotion-variants](phase2-realworld/lesson2-emotion-variants/) | index.html | 2.2 从一个情绪出发：一句原则 + 5-10 种不同 → 指认展开 → 换载体 → 批量出图 → 补自己的经历 |
+| [phase2-realworld/lesson3-external-check](phase2-realworld/lesson3-external-check/) | index.html | 2.3 章末外检：三位没看过且非同学的人只问三问，数一数讲出几种（章末必过外检） |

@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#6b4423">
+<title>AI 创意课 — 课时2.3：章末外检 · 三个人，三种讲法</title>
+<style>
+  :root{
+    --coffee:#6b4423; --caramel:#b4793a; --accent:#a8562f; --gold:#b4793a;
+    --cream:#fffdf8; --ink:#3a271c; --sub:#8a7358; --green:#3f8c63;
+    --paper:#fffdf8; --night:#2f261c;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  body{
+    min-height:100vh;min-height:100dvh;
+    background:linear-gradient(170deg,#f6e8d2 0%,#efe0c8 48%,#e2cdae 100%);
+    background-attachment:fixed;
+    font-family:"PingFang SC","Microsoft YaHei","Noto Serif CJK SC",serif;
+    color:var(--ink);padding:22px 14px 44px;line-height:1.7;
+  }
+  .wrap{max-width:600px;margin:0 auto}
+
+  .hero{text-align:center;padding:12px 6px 24px}
+  .kicker{display:inline-block;font-size:12px;letter-spacing:.18em;color:var(--accent);
+    border:1px solid rgba(168,86,47,.4);border-radius:999px;padding:5px 14px;margin-bottom:14px;font-weight:800}
+  .hero h1{font-size:28px;line-height:1.35;margin:0 0 8px;font-weight:900;color:var(--coffee)}
+  .hero p{margin:0;font-size:14px;color:var(--sub)}
+
+  .flow{display:flex;align-items:center;gap:5px;background:var(--paper);border:1px solid rgba(107,68,35,.14);
+    border-radius:12px;padding:11px 12px;margin-bottom:14px;flex-wrap:wrap;justify-content:center;
+    box-shadow:0 3px 14px rgba(107,68,35,.06)}
+  .flow .it{font-size:11.5px;color:#a08a6f;white-space:nowrap}
+  .flow .it b{font-weight:700}
+  .flow .arw{color:#c9b49a;font-size:13px}
+
+  .card{background:var(--cream);border-radius:20px;padding:4px 18px;
+    box-shadow:0 16px 40px rgba(107,68,35,.18);margin-bottom:14px}
+
+  .step{padding:18px 2px;border-bottom:1px dashed rgba(138,111,92,.28)}
+  .step:last-child{border-bottom:none}
+  .head{display:flex;gap:12px;align-items:flex-start}
+  .num{flex:0 0 34px;height:34px;border-radius:50%;background:var(--caramel);color:#fff;
+    font-weight:800;font-size:18px;display:flex;align-items:center;justify-content:center;
+    box-shadow:0 4px 0 #8c5a2a;font-family:sans-serif}
+  .head h2{font-size:17.5px;margin:1px 0 5px;font-weight:900;color:var(--coffee)}
+  .head .do{font-size:13.5px;color:var(--sub);line-height:1.65}
+  .head .do b{color:var(--accent)}
+
+  .result{margin:13px 0 0 46px;background:#fff;border:1px solid rgba(138,111,92,.18);
+    border-left:4px solid var(--gold);border-radius:10px;padding:12px 13px}
+  .result .lab{font-size:11px;font-weight:800;letter-spacing:.05em;color:#b07d1f;margin-bottom:8px}
+  .mock-input{background:#faf3e6;border:1px solid #e8d9c1;border-radius:8px;
+    padding:10px 12px;font-size:13px;color:#5a4634;line-height:1.7}
+  .mock-input .q{color:var(--accent);font-weight:700}
+  .mock-step{font-size:12.5px;color:#6b5a48;line-height:1.95;font-family:"SFMono-Regular",Consolas,monospace}
+  .mock-step .run{color:var(--caramel)}
+  .mock-step .ok{color:var(--green);font-weight:700}
+  .mock-step .bad{color:#a8562f;font-weight:700}
+
+  .copybox{margin-top:12px;background:#fff;border:2px dashed var(--caramel);border-radius:12px;padding:13px}
+  .copybox .label{font-size:12px;color:var(--accent);font-weight:800;margin-bottom:9px}
+  .code-real{background:var(--night);color:#f3e7d2;border-radius:10px;padding:12px 13px;
+    font-size:12.8px;line-height:1.8;white-space:pre-wrap;word-break:break-word;
+    font-family:"PingFang SC","Microsoft YaHei",monospace;max-height:230px;overflow:auto}
+  .btn{display:block;width:100%;margin-top:11px;border:none;border-radius:11px;
+    background:var(--caramel);color:#fff;font-size:15px;font-weight:800;padding:12px;
+    cursor:pointer;box-shadow:0 5px 0 #8c5a2a;transition:transform .08s,box-shadow .08s}
+  .btn:active{transform:translateY(4px);box-shadow:0 1px 0 #8c5a2a}
+  .btn.done{background:var(--green);box-shadow:0 5px 0 #2f7a4b}
+
+  .tip{background:rgba(255,255,255,.55);border:1px solid rgba(107,68,35,.12);border-radius:14px;
+    padding:14px 16px;color:#5a4634;font-size:13px;line-height:1.7;margin-top:4px}
+  .tip b{color:var(--accent)}
+  .foot{text-align:center;color:#a08a6f;font-size:12.5px;margin-top:24px;line-height:1.8}
+  .foot strong{color:var(--coffee)}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="hero">
+    <span class="kicker">AI 创意课 · 阶段 2 关门</span>
+    <h1>三个人，三种讲法</h1>
+    <p>上一章的门问「哪里看不懂」，这一章的门问「你自己怎么讲」——同一套骨架，方向反过来</p>
+  </div>
+
+  <div class="flow">
+    <span class="it"><b>① 自己先修</b></span><span class="arw">›</span>
+    <span class="it"><b>② 找三个人</b></span><span class="arw">›</span>
+    <span class="it"><b>③ 只问三问</b></span><span class="arw">›</span>
+    <span class="it"><b>④ 记原话</b></span><span class="arw">›</span>
+    <span class="it"><b>⑤ 数几种讲法</b></span><span class="arw">›</span>
+    <span class="it"><b>⑥ 校正重发</b></span>
+  </div>
+
+  <div class="card">
+
+    <!-- 第 1 步 -->
+    <div class="step">
+      <div class="head">
+        <div class="num">1</div>
+        <div>
+          <h2>交出去之前，自己先修一轮</h2>
+          <div class="do">只看三件事：<b>页序讲不讲得通、遮住画面文字还读不读得懂、人物前后一不一致。</b>读者只有两分钟，不能拿他的时间验证你自己的疏漏。</div>
+        </div>
+      </div>
+      <div class="result">
+        <div class="lab">做完你会看到</div>
+        <div class="mock-input">第二页那格你还是靠旁白才讲清「谁在说话」——这不是读者的错，是你自己的疏漏。先把这格改掉再去找人。</div>
+      </div>
+    </div>
+
+    <!-- 第 2 步 -->
+    <div class="step">
+      <div class="head">
+        <div class="num">2</div>
+        <div>
+          <h2>找三位没看过这稿的人</h2>
+          <div class="do">一位熟人、一位不太熟、一位陌生人。硬条件：<b>三位都没看过这一稿，也都不是同班同学</b>——同学已经知道你想表达什么，给不出「第一次看」的反应。</div>
+        </div>
+      </div>
+      <div class="result">
+        <div class="lab">做完你会看到</div>
+        <div class="mock-input">同一个画面，一个人说「他在等谁」，一个人说「他刚走完一段路坐下来歇」，一个人说「他在躲雨不想回家」。<b>三种都对，这就是你要的。</b></div>
+      </div>
+    </div>
+
+    <!-- 第 3 步 -->
+    <div class="step">
+      <div class="head">
+        <div class="num">3</div>
+        <div>
+          <h2>只问三个问题</h2>
+          <div class="do">第一眼以为是什么故事、你会怎么讲这个人此刻的状态、会不会转给朋友。<b>第二问不能换成「你觉得他孤独吗」</b>——那一问会替读者把答案说了。</div>
+        </div>
+      </div>
+      <div class="copybox">
+        <div class="label">点按钮一键复制，照读或改一句再发</div>
+        <div class="code-real" id="p3">我画了四页漫画，两分钟能看完。想请你帮个忙——看完告诉我三件事：你第一眼以为这是个什么故事、你会怎么讲这个人此刻的状态、会不会转给朋友。说难听点更好，我改得动。</div>
+        <button class="btn" type="button" onclick="copyPrompt('p3',this)">复制这段话术</button>
+      </div>
+      <div class="result">
+        <div class="lab">做完你会看到</div>
+        <div class="mock-input">你听到的都是自己的话，不是你的词：<span class="q">「像刚下班」「像送人」「像在等雨停」</span>——<b>没有一个人说出你心里那句。</b></div>
+      </div>
+    </div>
+
+    <!-- 第 4 步 -->
+    <div class="step">
+      <div class="head">
+        <div class="num">4</div>
+        <div>
+          <h2>记原话，不辩论</h2>
+          <div class="do">逐条抄下原话与位置（第几页第几格），一句不解释。想解释的那几句写在私人笔记里——<b>那几句本身就是「读者没接住」的证据。</b></div>
+        </div>
+      </div>
+      <div class="copybox">
+        <div class="label">点按钮复制这张记录表，边聊边填</div>
+        <div class="code-real" id="p4">读者一（熟人）：
+- 第一眼以为是什么故事：
+- 他会怎么讲这个人此刻的状态：
+- 卡在第几页第几格（原话）：
+- 会不会转给朋友：
+
+读者二（不太熟）：
+- 第一眼以为是什么故事：
+- 他会怎么讲这个人此刻的状态：
+- 卡在第几页第几格（原话）：
+- 会不会转给朋友：
+
+读者三（陌生人）：
+- 第一眼以为是什么故事：
+- 他会怎么讲这个人此刻的状态：
+- 卡在第几页第几格（原话）：
+- 会不会转给朋友：</div>
+        <button class="btn" type="button" onclick="copyPrompt('p4',this)">复制这张记录表</button>
+      </div>
+      <div class="result">
+        <div class="lab">做完你会看到</div>
+        <div class="mock-input">记录里只有读者的话，没有你的解释。<b>三个人三种讲法，谁也说服不了谁——这不是问题，这是成绩。</b></div>
+      </div>
+    </div>
+
+    <!-- 第 5 步 -->
+    <div class="step">
+      <div class="head">
+        <div class="num">5</div>
+        <div>
+          <h2>数一数讲出几种</h2>
+          <div class="do">把三种讲法并排，判一个：<b>互不相同但都在你的故事里＝展示成立</b>；三个人读出一模一样的一句结论＝告知还在；三个人各说各的、跟你的故事无关＝画面没过关。</div>
+        </div>
+      </div>
+      <div class="result">
+        <div class="lab">做完你会看到</div>
+        <div class="mock-step">
+          <span class="ok">✓</span> <span class="ok">成立：等谁 / 歇脚 / 躲雨——三种读法，都在画面里</span><br>
+          <span class="bad">✗</span> 还是告知：三个人都说「他很孤独」<br>
+          <span class="bad">✗</span> 读不出：一个人说「在等公交」，一个说「在钓鱼」，一个说「在拍照」<br>
+          <span class="run">›</span> 判定写下来，别含糊：这一项占的是这一章的分数
+        </div>
+      </div>
+    </div>
+
+    <!-- 第 6 步 -->
+    <div class="step">
+      <div class="head">
+        <div class="num">6</div>
+        <div>
+          <h2>按读法校正，改一轮重发</h2>
+          <div class="do">只改两处：<b>谁都没接到的格</b>（补过渡或换视觉动作）、<b>仍被读成一句结论的格</b>（继续划掉解释）。不同的读法保留不动，重发一版拿链接。</div>
+        </div>
+      </div>
+      <div class="result">
+        <div class="lab">做完你会看到</div>
+        <div class="mock-input">你觉得「他刚下班」这层没传出去，就在第二页补了一格把工牌塞进口袋——<b>三种讲法还在，多了一层「下班」。</b>没有人的读法被改掉。</div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="tip">
+    <b>这一章的门为什么反着问？</b><br>第一章要交集——三个人都指到同一处，那一处才改。这一章要离散——三个人说三件事，一个都不改。把不同的读法改成一个答案，正是把展示改回告知。
+  </div>
+
+  <div class="foot">一章结束不看你自己满意不满意 · <strong>看门外的人能讲出几种</strong></div>
+
+</div>
+
+<script>
+function copyPrompt(mainId, btn){
+  var text = document.getElementById(mainId).textContent.trim();
+  function ok(){
+    var original = btn.textContent;
+    btn.textContent = '已复制，去粘贴吧';
+    btn.classList.add('done');
+    setTimeout(function(){
+      btn.textContent = original;
+      btn.classList.remove('done');
+    }, 2500);
+  }
+  function fallback(){
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    try{ document.execCommand('copy'); ok(); }
+    catch(e){ btn.textContent = '请长按上面文字复制'; }
+    document.body.removeChild(ta);
+  }
+  if(navigator.clipboard && window.isSecureContext){
+    navigator.clipboard.writeText(text).then(ok).catch(fallback);
+  }else{ fallback(); }
+}
+</script>
+</body>
+</html>
