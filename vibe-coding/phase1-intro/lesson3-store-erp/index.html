@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<title>第一章 课时 3 · 从游戏到真店：看板与 ERP</title>
+<style>
+  :root{--ink:#1e2b3d;--sub:#5a6b80;--line:#dfe6f0;--bg:#f5f8fc;--accent:#3f6fb0;--gold:#b8860b;--red:#b03a2e;--green:#2a7a55}
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{background:#fff;color:var(--ink);font-family:"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",-apple-system,sans-serif;
+    line-height:1.75;padding:18px 16px 40px;font-size:15px;-webkit-text-size-adjust:100%}
+  .wrap{max-width:720px;margin:0 auto}
+  header{border-bottom:2px solid var(--ink);padding-bottom:12px;margin-bottom:18px}
+  .kicker{display:inline-block;font-size:11.5px;letter-spacing:.14em;color:var(--accent);
+    border:1px solid rgba(63,111,176,.35);border-radius:999px;padding:3px 10px;margin-bottom:10px}
+  h1{font-size:22px;line-height:1.35;margin:0 0 8px;font-weight:800}
+  .lead{font-size:13.5px;color:var(--sub);margin:0}
+  h2{font-size:16px;margin:26px 0 10px;padding-left:9px;border-left:4px solid var(--accent);font-weight:800}
+  .step{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:14px 15px;margin-bottom:12px}
+  .step .hd{display:flex;gap:9px;align-items:baseline;margin-bottom:6px}
+  .step .no{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;
+    width:23px;height:23px;border-radius:7px;background:var(--accent);color:#fff;font-size:12.5px;font-weight:800}
+  .step h3{font-size:15px;margin:0;font-weight:800;line-height:1.4}
+  .step p{margin:6px 0 0;font-size:13.8px;color:#3d4d61}
+  .fail{margin-top:9px;background:#fdf1ef;border-left:3px solid var(--red);border-radius:0 8px 8px 0;
+    padding:8px 11px;font-size:13px;color:#8a4239}
+  .fail b{color:var(--red)}
+  .prompt{margin-top:10px;background:#132033;border-radius:10px;padding:11px 13px;position:relative}
+  .prompt .t{font-size:11.5px;letter-spacing:.1em;color:#7fc0ff;margin-bottom:6px}
+  .prompt code{display:block;color:#e8f2ff;font-size:13px;line-height:1.7;white-space:pre-wrap;word-break:break-word;
+    font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+  .prompt button{position:absolute;top:9px;right:10px;background:#2b4468;color:#cfe8ff;border:0;border-radius:7px;
+    font-size:11.5px;padding:4px 9px;cursor:pointer;font-family:inherit}
+  .prompt button:active{background:#3f6fb0}
+  ol.check{margin:6px 0 0;padding-left:22px}
+  ol.check li{font-size:13.8px;color:#33624c;line-height:1.8;margin-bottom:2px}
+  .chk{background:#eaf7f0;border:1px solid #bfe3ce;border-radius:12px;padding:13px 15px}
+  .chk .t{font-size:13px;font-weight:800;color:var(--green);margin-bottom:6px}
+  footer{margin-top:26px;padding-top:12px;border-top:1px solid var(--line);font-size:12px;color:#93a1b2;line-height:1.7}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <span class="kicker">第一章 课时 3</span>
+    <h1>从游戏到真店：看板与 ERP</h1>
+    <p class="lead">前半段把课时 2 的咖啡店游戏从「能玩」改成「能用」：去掉玩法，换成今日营业额、客流、库存这些真实指标。</p>
+  </header>
+
+  <h2>照着做：9 步</h2>
+    <div class="step">
+        <div class="hd"><span class="no">1</span><h3>开场：回到你的咖啡店</h3></div>
+        <p>打开课时 2 做的咖啡店游戏玩两局，数一数自己一直在盯哪几个数。</p>
+        <div class="fail"><b>重点：</b>让学生自己对照出「数字没变，只是名字变了」；再让库存跟着订单动——只存订单不扣库存，等于又做了一个看板。</div>
+    </div>
+    <div class="step">
+        <div class="hd"><span class="no">2</span><h3>点破映射</h3></div>
+        <p>逐行对照：今天赚了多少钱→今日营业额；来了多少客人→客流量；货卖光了没→库存预警；关卡、得分→近 7 天趋势。数字还是那批数字，只是从玩具换成了生意。</p>
+        <div class="fail"><b>难点一 · 以为要从零做新东西：</b>看板的指标全来自他自己的游戏，不是新发明的。</div>
+    </div>
+    <div class="step">
+        <div class="hd"><span class="no">3</span><h3>一句话换成看板</h3></div>
+        <p>复制提示词发送，三件事：① 去掉玩法 ② 点名真实指标 ③ 数据先用示例。拿链接。</p>
+        <div class="fail"><b>难点二 · 什么都想做：</b>ERP 砍到三件事，「这一版不做」当堂念出来。</div>
+        <div class="prompt"><div class="t">发给 AI 的原话</div><button data-copy>复制</button><code>把这个游戏改成门店经营看板：去掉所有玩法，只留今日营业额、客流量、客单价、库存预警、近 7 天趋势。数据先用示例。指标要和原游戏里的数值一一对应。</code></div>
+    </div>
+    <div class="step">
+        <div class="hd"><span class="no">4</span><h3>整理设计：一屏一件事</h3></div>
+        <p>看板最容易犯的错是九宫格平铺。按「先看结论、再看过程、再看明细」重排，第一屏只留三件事：今天营业额、今天客流、一条需要马上处理的预警。</p>
+        <div class="fail"><b>难点三 · 数据造假感太强：</b>不要求真店数据，但要「像真的」——用自己常喝那杯的真实价格、真实杯量，20 单按一天的真实节奏录。</div>
+        <div class="prompt"><div class="t">发给 AI 的原话</div><button data-copy>复制</button><code>这个页面一屏塞了太多信息。按「渐进式披露」重排：把用户从进入到看明白分成有先后的几幕，每一幕只讲一件事；第一屏只留今天营业额、今天客流、一条需要马上处理的预警；趋势与明细往下滚才出现。不加新功能，只重排。</code></div>
+    </div>
+    <div class="step">
+        <div class="hd"><span class="no">5</span><h3>对比验证</h3></div>
+        <p>游戏和看板两个页面对照着看，让学生自己找答案：没变的是营业额、客流、库存——同一批数；变了的是从「点着玩」变成「一眼看」。</p>
+        <div class="fail"><b>难点四 · 报警不会定阈值：</b>别问 AI 要标准答案，让学生自己说「一天大概用几份豆子，剩几份就该补」。</div>
+    </div>
+    <div class="step">
+        <div class="hd"><span class="no">6</span><h3>从看板到 ERP：让它能记账</h3></div>
+        <p>问一句：这些数是谁录进去的？学生发现自己一次都没录过。然后定最小闭环三件事，其余写进「这一版不做」。</p>
+        <div class="fail"><b>重点：</b>让学生自己对照出「数字没变，只是名字变了」；再让库存跟着订单动——只存订单不扣库存，等于又做了一个看板。</div>
+        <div class="prompt"><div class="t">发给 AI 的原话</div><button data-copy>复制</button><code>在这个看板基础上加后台。只做三件事：① 记一笔订单：时间、品名、数量、单价、金额，能列表看；② 每记一笔，自动扣掉对应原料的库存（一份拿铁扣一份豆子和一份奶）；③ 原料余量低于我设的阈值时，首页顶部出现红色预警。不要做采购、会员、排班、财务报表。数据存在本地，刷新不丢。</code></div>
+    </div>
+    <div class="step">
+        <div class="hd"><span class="no">7</span><h3>自己录 20 单</h3></div>
+        <p>一单一单录，按真实一天的节奏（早上三单、午市八单）。录完对三件事：营业额与手算一致、库存确实少了、卖到临界会报警。</p>
+        <div class="fail"><b>难点一 · 以为要从零做新东西：</b>看板的指标全来自他自己的游戏，不是新发明的。</div>
+    </div>
+    <div class="step">
+        <div class="hd"><span class="no">8</span><h3>本课验证（三步走）</h3></div>
+        <p>① 自核：照本课五条验收逐条判，每条配一个证据（截图或一句话）；② 换人：找一个没看过这版的人，让他自己录三单、自己看一眼板，你不许指路；③ 只改卡点再复测：改完拿同一个人再试一次。</p>
+        <div class="fail"><b>难点二 · 什么都想做：</b>ERP 砍到三件事，「这一版不做」当堂念出来。</div>
+    </div>
+    <div class="step">
+        <div class="hd"><span class="no">9</span><h3>收束：现实这一头接上了</h3></div>
+        <p>游戏里点一下得分加一，真店里录一单库存减一——学生做过两遍才发现这是同一件事。</p>
+        <div class="fail"><b>难点三 · 数据造假感太强：</b>不要求真店数据，但要「像真的」——用自己常喝那杯的真实价格、真实杯量，20 单按一天的真实节奏录。</div>
+    </div>
+
+  <h2>做完对一遍</h2>
+  <div class="chk">
+    <div class="t">验收标准（6 条）</div>
+    <ol class="check"><li>有一个门店看板链接，第一屏只有三个关键数和一个预警，趋势与明细往下滚</li><li>能指出看板上的指标在游戏里叫什么（至少 3 个）</li><li>有一个能记订单、扣库存、报缺货的后台，刷新后数据还在</li><li>自己一单一单录了至少 20 笔，营业额与手算一致，库存确实被扣过、预警触发过一次</li><li>能说出「这一版不做」的有哪几件，各为什么不做</li><li>有一个真人上手用过一次（录三单或看一眼板），你记下了他的一句原话</li></ol>
+  </div>
+
+  <footer>本课件由课时档案的 <code>index.md</code> 与 <code>index.json</code> 生成，别手改；教师教案见同目录 <code>*-plan.html</code>。</footer>
+</div>
+<script>
+document.addEventListener('click', function (e) {
+  var btn = e.target.closest('button[data-copy]');
+  if (!btn) return;
+  var box = btn.parentElement.querySelector('code');
+  var text = box ? box.textContent : '';
+  var done = function () { btn.textContent = '已复制'; setTimeout(function () { btn.textContent = '复制'; }, 1500); };
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(done, done);
+  } else {
+    var ta = document.createElement('textarea');
+    ta.value = text; document.body.appendChild(ta); ta.select();
+    try { document.execCommand('copy'); } catch (err) {}
+    document.body.removeChild(ta); done();
+  }
+});
+</script>
+</body>
+</html>
