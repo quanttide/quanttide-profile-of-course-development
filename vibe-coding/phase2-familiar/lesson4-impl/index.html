@@ -24,9 +24,6 @@
     width:23px;height:23px;border-radius:7px;background:var(--accent);color:#fff;font-size:12.5px;font-weight:800}
   .step h3{font-size:15px;margin:0;font-weight:800;line-height:1.4}
   .step p{margin:6px 0 0;font-size:13.8px;color:#3d4d61}
-  .fail{margin-top:9px;background:#fdf1ef;border-left:3px solid var(--red);border-radius:0 8px 8px 0;
-    padding:8px 11px;font-size:13px;color:#8a4239}
-  .fail b{color:var(--red)}
   .prompt{margin-top:10px;background:#132033;border-radius:10px;padding:11px 13px;position:relative}
   .prompt .t{font-size:11.5px;letter-spacing:.1em;color:#7fc0ff;margin-bottom:6px}
   .prompt code{display:block;color:#e8f2ff;font-size:13px;line-height:1.7;white-space:pre-wrap;word-break:break-word;
@@ -53,33 +50,27 @@
     <div class="step">
         <div class="hd"><span class="no">1</span><h3>开场：先做最难看的那一条</h3></div>
         <p>让学生挑规格里最难、最不好看的那条先做——通常是空数据、异常、或者手机放不下。先做难看的，后面才顺。</p>
-        <div class="fail"><b>重点：</b>一条一验。验不过不许往下走。</div>
     </div>
     <div class="step">
         <div class="hd"><span class="no">2</span><h3>一条一条加（本课主体）</h3></div>
         <p>每条发送前先念一遍规格那一格，发送时带三句固定话术。做完立刻照判据验，验过打个勾再下一条。</p>
-        <div class="fail"><b>难点一 · 学生一次要全套：</b>硬性规定每条单独发指令，指令里带一句「只改这一处，其他不要动」。</div>
         <div class="prompt"><div class="t">发给 AI 的原话</div><button data-copy>复制</button><code>只做这一条：……（粘贴这一格的规格）。怎么算做完：……。其他功能一律不要动、不要加。做完之前不要顺手改样式。</code></div>
     </div>
     <div class="step">
         <div class="hd"><span class="no">3</span><h3>记偏差登记</h3></div>
         <p>走偏但先放过的、以及自己写虚的，各记一行；能当场改规格的当场改。</p>
-        <div class="fail"><b>难点二 · AI 顺手加了功能：</b>教一句叫停——「把刚才你自己加的 X 去掉，我没要」。这一句学生往往不敢说。</div>
     </div>
     <div class="step">
         <div class="hd"><span class="no">4</span><h3>需求人上手用（本轮反馈）</h3></div>
         <p>这是需求人第一次真的用它。规矩三条：你不许指路、不许解释、不许说「你点那里」；只记他说什么、在哪犹豫、在哪停住。</p>
-        <div class="fail"><b>难点三 · 不敢改规格：</b>偏差登记里写明「我写虚了」，回 2.3 补一句；不许在代码里将就，将就的东西换一个人上手一定撞出来。</div>
     </div>
     <div class="step">
         <div class="hd"><span class="no">5</span><h3>本课验证（三步走）</h3></div>
         <p>① 自核：照本课验收条目逐条判，每条配一个证据（截图、录屏或一句话）；② 换人：换一个没用过的人上手（这次不是需求人，他上一步碰过了），让他从零自己用，你只观察不开口；③ 只改卡点再复测：改完拿同一个人再测一次，只看他卡的地方还在不在。</p>
-        <div class="fail"><b>重点：</b>一条一验。验不过不许往下走。</div>
     </div>
     <div class="step">
         <div class="hd"><span class="no">6</span><h3>收束：偏差登记就是下一课的地图</h3></div>
         <p>本课验证怎么验，看这份偏差登记：当时将就的地方，就是换个人上手会撞到的地方。</p>
-        <div class="fail"><b>难点一 · 学生一次要全套：</b>硬性规定每条单独发指令，指令里带一句「只改这一处，其他不要动」。</div>
     </div>
 
   <h2>做完对一遍</h2>
@@ -88,7 +79,7 @@
     <ol class="check"><li>有一个能跑的东西，五条规格逐条对得上（哪条没做完要写明）</li><li>每条都是单独一次指令做的，能说清「只改这一处」的指令长什么样</li><li>偏差登记至少两行，标出了哪些是自己的规格写虚</li><li>至少一条规格因为走偏被改硬并重做</li><li>需求人上手用过一次，你记了他第一句话、停住那一步、以及有没有用某个功能</li><li>能说出一条「AI 顺手加了我没要的东西，我把它叫停了」的具体例子</li><li>本课验证三步走完：自核逐条有证据、换一个人上手过、只改卡点并复测（记下三样）</li></ol>
   </div>
 
-  <footer>本课件由课时档案的 <code>index.md</code> 与 <code>index.json</code> 生成，别手改；教师教案见同目录 <code>*-plan.html</code>。</footer>
+  <footer>做不完不要紧，把卡住的地方记下来——下一步就是解决它。</footer>
 </div>
 <script>
 document.addEventListener('click', function (e) {

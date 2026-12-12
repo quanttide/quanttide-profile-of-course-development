@@ -24,9 +24,6 @@
     width:23px;height:23px;border-radius:7px;background:var(--accent);color:#fff;font-size:12.5px;font-weight:800}
   .step h3{font-size:15px;margin:0;font-weight:800;line-height:1.4}
   .step p{margin:6px 0 0;font-size:13.8px;color:#3d4d61}
-  .fail{margin-top:9px;background:#fdf1ef;border-left:3px solid var(--red);border-radius:0 8px 8px 0;
-    padding:8px 11px;font-size:13px;color:#8a4239}
-  .fail b{color:var(--red)}
   .prompt{margin-top:10px;background:#132033;border-radius:10px;padding:11px 13px;position:relative}
   .prompt .t{font-size:11.5px;letter-spacing:.1em;color:#7fc0ff;margin-bottom:6px}
   .prompt code{display:block;color:#e8f2ff;font-size:13px;line-height:1.7;white-space:pre-wrap;word-break:break-word;
@@ -52,33 +49,26 @@
   <h2>照着做：6 步</h2>
     <div class="step">
         <div class="hd"><span class="no">1</span><h3>定规则：谁评谁、谁合</h3></div>
-        <p>学生交叉评审，教师是唯一维护者。合并权限只在维护者手里，其余人只能评。</p>
-        <div class="fail"><b>重点：</b>评审要给结论 + 理由，不能只说「感觉还行」。</div>
+        <p>合并权限只在维护者手里，其余人只能评。</p>
     </div>
     <div class="step">
         <div class="hd"><span class="no">2</span><h3>按三问评审</h3></div>
         <p>每个 PR 按三问走一遍，写下结论与理由。验不出来的当场在评论里问作者。</p>
-        <div class="fail"><b>难点一 · 不好意思打回：</b>讲清打回不等于否定人；给固定句式——「这条我验不出来，你补一下复现步骤好吗」。</div>
     </div>
     <div class="step">
         <div class="hd"><span class="no">3</span><h3>回应与返工（本轮反馈）</h3></div>
         <p>作者读评审意见，两类回应：照改，或者讲清为什么这么改。两种都必须回，不许沉默。</p>
-        <div class="fail"><b>难点二 · 只夸不指：</b>评审里至少一半的话要落在具体问题上；只夸的评审不算完成。</div>
     </div>
     <div class="step">
         <div class="hd"><span class="no">4</span><h3>维护者合并、关 issue、回一句话</h3></div>
-        <p>教师合并合得过的 PR，关对应 issue，在 issue 下留一句给贡献者；学生旁观这个过程。</p>
-        <div class="fail"><b>难点三 · 合并了就不管：</b>强制合并后关 issue + 一句话，谁合谁写。</div>
     </div>
     <div class="step">
         <div class="hd"><span class="no">5</span><h3>本课验证（三步走）</h3></div>
         <p>① 自核：照本课验收条目逐条判，每条配一个证据（截图、录屏或一句话）；② 换人：被你评过的作者按意见改完，请同一位评审再看一次；这次只看他上一条问题解决了没，你只观察不开口；③ 只改卡点再复测：改完拿同一个人再测一次，只看他卡的地方还在不在。</p>
-        <div class="fail"><b>重点：</b>评审要给结论 + 理由，不能只说「感觉还行」。</div>
     </div>
     <div class="step">
         <div class="hd"><span class="no">6</span><h3>收束：一周的数据与复盘</h3></div>
         <p>数一数：本周提了几条 issue、认领了几条、合了几个 PR、有几条没人管。再问一句谁的意见最有用。</p>
-        <div class="fail"><b>难点一 · 不好意思打回：</b>讲清打回不等于否定人；给固定句式——「这条我验不出来，你补一下复现步骤好吗」。</div>
     </div>
 
   <h2>做完对一遍</h2>
@@ -87,7 +77,7 @@
     <ol class="check"><li>评过至少两个别人的 PR，每个都有具体评论 + 合／打回的结论与理由</li><li>自己收到的每条评审意见都回过（改，或说清为什么不改）</li><li>至少一个自己的 PR 被合并、对应 issue 被关闭，并收到了维护者的一句话</li><li>能说出评审三问的顺序，以及每一问不过时该怎么处理</li><li>参与本周复盘：提了几条、认领了几条、合了几个、几条没人管</li><li>能说出一条「别人的意见改变了我的做法」的具体例子</li><li>本课验证三步走完：自核逐条有证据、换一个人上手过、只改卡点并复测（记下三样）</li></ol>
   </div>
 
-  <footer>本课件由课时档案的 <code>index.md</code> 与 <code>index.json</code> 生成，别手改；教师教案见同目录 <code>*-plan.html</code>。</footer>
+  <footer>做不完不要紧，把卡住的地方记下来——下一步就是解决它。</footer>
 </div>
 <script>
 document.addEventListener('click', function (e) {
