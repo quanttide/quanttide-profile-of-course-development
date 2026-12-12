@@ -28,7 +28,7 @@
     },
     {
       "title": "维护者合并、关 issue、回一句话",
-      "description": "教师合并合得过的 PR，关对应 issue，在 issue 下留一句给贡献者；学生旁观这个过程。",
+      "description": "维护者合并合得过的 PR，关对应 issue，在 issue 下留一句给贡献者；学生旁观这个过程。",
       "exception": {
         "title": "难点三 · 合并了就不管",
         "description": "强制合并后关 issue + 一句话，谁合谁写。"
