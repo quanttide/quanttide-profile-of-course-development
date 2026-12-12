@@ -31,3 +31,22 @@
 - **阶段层可选**：课程下可按需分阶段（`phaseX-<slug>/`），不分阶段就直接 `lessonN-<slug>/`；阶段只是分组，不改变课时内部构成。
 
 步骤的三种文件各有消费者：`.json` 给机器（对接平台服务端 API）、`.mp4` 给演示、`.md` 给「为什么这么做」。
+
+## 课程清单
+
+具体课程与课时的信息登记在本节与各课程 `README.md` 里，**不写进 `AGENTS.md`**——那份只放规矩。课时细节以各课程 README 为准，本表只记定位与现状。
+
+| 课程 | 定位 | 现状 |
+|---|---|---|
+| [software-engineering/](software-engineering/) | 软件工程 | 课时1：Zed 开发环境 |
+| [devops-engineering/](devops-engineering/) | DevOps 工程 | 课时1：GitHub 开源协作 |
+| [communication-management/](communication-management/) | 沟通管理 | 课时1：飞书协作 |
+| [data-engineering/](data-engineering/) | 数据工程 | 仅 `index.md` 需求与规划，未成课时 |
+| [english-language/](english-language/) | 英语 | 仅 `index.md` 规划（句法分析为主），未成课时 |
+| [vibe-coding/](vibe-coding/) | 氛围编程 | 四章一条线：为自己 → 为熟人 → 为团队和外部。第一章四课成课时；第二至四章为规划，见 `vibe-coding/index.md` |
+| [vibe-working/](vibe-working/) | 氛围办公（通识段） | Phase1 五课成课时（只用公开数据，总裁视角只答挣钱） |
+| [vibe-creating/](vibe-creating/) | 氛围创作 | 课时 1-3 与 2.1-2.3 成课时 |
+| [vibe-writing/](vibe-writing/) | 氛围写作（通识段） | Phase1 五课成课时，规划见 `vibe-writing/index.md` |
+| [course-development/](course-development/) | 课程研发 | 只有 `hello-world.html` 课件，尚未成课时（前身 vibe-teaching，不再单开氛围教学课程） |
+| [career-development/](career-development/) | 职业发展 | 入门任务 `hello-world.html`，生产实习的前置 |
+| [production-internship/](production-internship/) | 生产实习 | 四周一个 Phase，课时未成课件；`lesson1-second-brain/` 是开课前实操材料 |
