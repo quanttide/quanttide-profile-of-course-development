@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#0f1622">
+<title>第三章 3.4 教案 · 外部反馈：让外面来的一句话进到团队流程里</title>
+<style>
+  :root{
+    --night:#0f1622; --night2:#263b5e; --blue:#3f6fb0; --blue-l:#7fc0ff;
+    --gold:#f2b84b; --cream:#eef3f9; --ink:#1e2b3d; --sub:#62748c; --green:#3a9d6e;
+    --red:#d9534f;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  body{
+    min-height:100vh;min-height:100dvh;
+    background:linear-gradient(170deg,var(--night) 0%,#182842 55%,#37527d 100%);
+    background-attachment:fixed;
+    font-family:"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",-apple-system,BlinkMacSystemFont,sans-serif;
+    color:var(--ink);padding:22px 14px 44px;
+  }
+  .wrap{max-width:760px;margin:0 auto}
+
+  .hero{text-align:center;color:var(--cream);padding:12px 6px 22px}
+  .kicker{display:inline-block;font-size:12px;letter-spacing:.2em;color:var(--gold);
+    border:1px solid rgba(242,184,75,.5);border-radius:999px;padding:5px 14px;margin-bottom:14px}
+  .hero h1{font-size:28px;line-height:1.35;margin:0 0 8px;font-weight:800}
+  .hero .sub{font-size:14px;color:rgba(238,243,249,.8);margin:0 0 6px}
+
+  .card{background:var(--cream);border-radius:18px;padding:20px 22px;
+    box-shadow:0 18px 44px rgba(0,0,0,.32);margin-bottom:14px}
+  .card h2{font-size:19px;margin:0 0 14px;font-weight:800;display:flex;align-items:center;gap:9px}
+  .card h2 .idx{display:inline-flex;align-items:center;justify-content:center;
+    flex:0 0 26px;height:26px;border-radius:8px;background:var(--blue);color:#fff;font-size:14px}
+  .card h3{font-size:15px;margin:18px 0 8px;color:var(--blue);font-weight:800}
+
+  .thesis{background:linear-gradient(135deg,#fff8e6,#fdecc4);
+    border:1px solid rgba(242,184,75,.5);border-left:5px solid var(--gold);
+    border-radius:14px;padding:16px 18px}
+  .thesis .big{font-size:21px;font-weight:800;color:#6b4b12;line-height:1.5;margin-bottom:10px}
+  .thesis .big em{color:#c8861a;font-style:normal}
+  .thesis p{font-size:14px;color:#7a5a24;line-height:1.75;margin:6px 0 0}
+
+  table{width:100%;border-collapse:collapse;font-size:13.5px;margin-top:4px}
+  th,td{border:1px solid #dfe6f0;padding:9px 11px;text-align:left;line-height:1.6;vertical-align:top}
+  thead th{background:#eaf1fa;color:#33547f;font-weight:800;font-size:12.5px}
+  tbody td:first-child{font-weight:800;color:#41536b;background:#f7f9fc;width:112px}
+  tbody td:nth-child(2){color:#7d8b9e}
+  tbody td:nth-child(3){color:#1e2b3d;font-weight:700;background:#f6fafe}
+  table.plain tbody td:first-child{width:auto;color:#41536b}
+  table.plain tbody td:nth-child(2){color:#4a5b70;font-weight:400}
+  table.plain tbody td:nth-child(3){color:#4a5b70;font-weight:400;background:#fff}
+
+  .flow{counter-reset:t}
+  .phase{position:relative;padding:0 0 18px 42px;border-left:2px solid #d5e0ee;margin-left:13px}
+  .phase:last-child{border-left-color:transparent;padding-bottom:0}
+  .phase::before{content:counter(t);counter-increment:t;
+    position:absolute;left:-14px;top:-2px;width:26px;height:26px;border-radius:50%;
+    background:var(--blue);color:#fff;font-size:13px;font-weight:800;
+    display:flex;align-items:center;justify-content:center}
+  .phase h3{margin:0 0 4px;font-size:15.5px;color:var(--ink)}
+  .phase .time{font-size:12px;color:var(--gold);font-weight:800;margin-left:8px}
+  .phase p{font-size:13.5px;line-height:1.7;margin:5px 0;color:#4a5b70}
+  .phase .say{background:#f4f8fd;border-left:3px solid var(--blue-l);border-radius:0 8px 8px 0;
+    padding:9px 12px;font-size:13px;color:#33547f;line-height:1.7;margin:8px 0}
+  .phase .say b{color:var(--blue)}
+  .phase .stu{font-size:12.5px;color:var(--green);font-weight:700}
+
+  ul.pts{margin:6px 0 0;padding-left:20px}
+  ul.pts li{font-size:13.5px;line-height:1.85;color:#4a5b70;margin-bottom:3px}
+  ul.pts li b{color:var(--ink)}
+
+  .chk{background:#eaf7f0;border:1px solid #bfe3ce;border-radius:12px;padding:13px 15px}
+  .chk .t{font-size:13px;font-weight:800;color:#2a7a55;margin-bottom:7px}
+  .chk ul{margin:0;padding-left:19px}
+  .chk li{font-size:13.5px;line-height:1.8;color:#33624c}
+
+  .warn{background:#fdf0ee;border:1px solid #f0c4bd;border-left:4px solid var(--red);
+    border-radius:10px;padding:12px 14px;font-size:13px;color:#8a4239;line-height:1.75;margin-top:10px}
+  .warn b{color:#b03a2e}
+
+  .quote{background:var(--night);border-radius:12px;padding:16px 18px;color:#cfe8ff;
+    font-size:14px;line-height:1.8;text-align:center;margin-top:4px}
+  .quote b{color:var(--gold)}
+
+  .compare{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap}
+  .compare .side{flex:1 1 220px;border-radius:12px;padding:13px 14px;font-size:13.5px;line-height:1.7}
+  .compare .l{background:#eef2f8;border:1px solid #d8e2ef}
+  .compare .r{background:#e8f2fc;border:1px solid #bcd7f2}
+  .compare .side b{display:block;font-size:14px;margin-bottom:6px}
+  .compare .l b{color:#7a8aa0}
+  .compare .r b{color:var(--blue)}
+  .compare .tag{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.08em;
+    color:var(--sub);background:#fff;border:1px solid #d8e2ef;border-radius:999px;
+    padding:1px 8px;margin-bottom:6px}
+
+  .foot{text-align:center;color:rgba(238,243,249,.72);font-size:12.5px;margin-top:22px;line-height:1.6}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<div class="hero">
+    <span class="kicker">氛围编程课 · 教师教案 · 第三章 · 为团队做</span>
+    <h1>3.4 外部反馈 · 外面的人怎么说进来</h1>
+    <p class="sub">核心：外部反馈不落到个人手上，落到团队的流程上——转 issue、分诊、认领、PR、合并、回告</p>
+    <p class="sub">这一节补的是循环的第五步：反馈从外面来</p>
+  </div>
+
+  <div class="card">
+    <h2><span class="idx">1</span>本课之本</h2>
+    <div class="thesis">
+      <div class="big">外面来的一句话，<em>不是你的私事</em>，是团队要接的一件活。</div>
+      <p>前三节循环都在班里转：同学挑错、同学认领、同学评审。这一节把循环打开一个口——让班外的人也能往里投一句。</p>
+      <p>关键不在「拉到人」，在「那句话进来之后怎么办」：谁把它写成 issue、团队判不判接、谁认领、改完谁回告。走完这一遍，学生才知道外部反馈不是个人的运气，是团队的流程。</p>
+    </div>    <div class="compare">
+      <div class="side l"><span class="tag">个人接</span><b>信息掉进私聊</b>
+        有人私聊你「第三关有 bug」<br>你自己改了，别人不知道<br>下次同类问题再犯，还是你一个人知道
+      </div>
+      <div class="side r"><span class="tag">团队接</span><b>信息变成资产</b>
+        你替他写成 issue 并标来源<br>分诊会判接不接、拆成几条<br>谁熟谁认领 → PR → 合并 → 回告他
+      </div>
+    </div>
+    <div class="warn"><b>一条红线：外部人说的话不许自己悄悄改掉。</b>必须进 issue 区，标上「来源：外部人 X」。私聊里解决掉的东西等于没发生——团队学不到，别人接不了，下次还会重演。这一条比「改得快」重要。</div>
+  </div>
+
+  <div class="card">
+    <h2><span class="idx">2</span>与第四章的分界（别把两章混成一章）</h2>
+    <table class="plain">
+      <thead><tr><th></th><th>第三章 3.4 · 外部反馈</th><th>第四章 · 为陌生人做</th></tr></thead>
+      <tbody>
+        <tr><td>谁算外部人</td><td>别班同学、玩过的朋友、群里的人——不要求陌生</td><td>必须是真实陌生人：不是同学、家人、老师，也不是 AI</td></tr>
+        <tr><td>载体</td><td>班级共用的那个仓库</td><td>你自己公开的仓库，你自己是维护者</td></tr>
+        <tr><td>这一节练什么</td><td>外面的一句话怎么变成团队能接的活</td><td>你一个人怎么把外部反馈接住并落地</td></tr>
+        <tr><td>过关看什么</td><td>反馈进了 issue 区、开了分诊会、至少一条走完闭环</td><td>三条硬要求 + 五样证据包</td></tr>
+        </tbody>
+    </table>
+  </div>
+
+  <div class="card">
+    <h2><span class="idx">3</span>教学目标</h2>
+    <ul class="pts">
+      <li><b>知识目标</b>：理解外部反馈进入团队要经过分诊，不是谁看见谁改。</li>
+      <li><b>技能目标</b>：能把外部人的原话转写成四段式 issue 并标来源；能开一次分诊会并给出接／不接／拆分的结论；能在合并后公开回告外部人。</li>
+      <li><b>认知目标</b>：发现外部反馈的价值不在那一条 bug，而在它暴露出的流程缺口。</li>
+      <li><b>情感目标</b>：把「被外面的人挑毛病」当成团队共同的输入，而不是个人的难堪。</li>
+    </ul>
+    <h3>教学重点与难点</h3>
+    <ul class="pts">
+      <li><b>重点</b>：外部反馈必须进 issue 区并标来源。私聊解决等于没发生。</li>
+      <li><b>难点一 · 拉不到外面的人</b>：给四条渠道——别的班、玩过你游戏的朋友、你所在的一个群、线上社区；问法要具体，只问三件事：哪一步不知道该点哪、哪句话看不懂、会不会发给朋友。</li>
+      <li><b>难点二 · 学生自己就改掉了</b>：本课规定收到外部反馈的当天不许动手，先写 issue；写 issue 是这一节的动作，改是下一节的动作。</li>
+      <li><b>难点三 · 分诊会开成吵架</b>：给判据——这条反馈说的是不是我们的用户、我们的场景；说不是就明确「不接」并写理由，说不上来的先放着并标「待定」。</li>
+      <li><b>难点四 · 忘了回告</b>：合并即回告，谁合并谁写；写在 issue 里，也写回外部人所在的渠道。</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2><span class="idx">4</span>教学流程</h2>
+    <div class="flow">
+
+      <div class="phase">
+        <h3>开场：循环缺了第五步<span class="time"></span></h3>
+        <p>把三节的循环画出来：挑错 → issue → PR → 评审合并。问一句：这个圈里，有外面的人吗？——没有。这一节开一个口。</p>
+        <div class="say"><b>教师话术：</b>「你们的循环很完整，就是有点自闭：外面的人怎么说进来？」</div>
+        <p class="stu">学生活动：说出自己的仓库到目前为止有没有班外的人看过。</p>
+      </div>
+
+      <div class="phase">
+        <h3>去拉人，只问三件具体的事<span class="time"></span></h3>
+        <p>每人把班级仓库链接发给至少两个班外的渠道，按模板问，不问「怎么样」。</p>
+        <div class="say"><b>求助帖模板：</b>「我们班做了一个连连看，想请人试一下。只想知道三件事：哪一步你不知道该点哪、哪句话看不懂、你会不会发给朋友。有问题直接在这条下说，我们会回。」</div>
+        <p class="stu">学生活动：发出至少两条，把截图存进本节的证据里。</p>
+      </div>
+
+      <div class="phase">
+        <h3>把他的原话转成 issue<span class="time"></span></h3>
+        <p>收到的话不许直接改。先按 3.1 的四段式写成 issue：在哪、出了什么事、应该是什么、怎么复现；标题里标来源。「他说的」与「我补的」要分清楚，别把猜测写成他的原话。</p>
+        <div class="say"><b>教师话术：</b>「他给你一句含糊的话，你的活是把它变成别人能动手的一条。这一条署两个人的名：他报的，你写的。」</div>
+        <p class="stu">学生活动：每条外部反馈写一条 issue，标「来源：外部人 X」，粘上原话截图。</p>
+      </div>
+
+      <div class="phase">
+        <h3>分诊会（本课高潮）<span class="time"></span></h3>
+        <p>全班开一次分诊会，把外面来的 issue 一条条过：接不接、要不要拆、谁认领。结论要写下理由，不接的也要写。</p>
+        <div class="say"><b>分诊三问：</b>这条说的是我们的用户和场景吗？是一条还是几条？谁熟这一块？——三问答完就出结论：接／不接（写理由）／拆成 A、B 两条／待定（写还缺什么信息）。</div>
+        <p class="stu">学生活动：参与分诊，每条都留结论；认领自己那一条。</p>
+      </div>
+
+      <div class="phase">
+        <h3>走 3.2 的流程改掉，合并后回告<span class="time"></span></h3>
+        <p>认领的走 fork → 改一处 → PR → 评审 → 合并；合并的人在 issue 里关单并回告外部人，两处都写：issue 里一句给以后的人看，外部人那个渠道里一句给他本人看。</p>
+        <div class="say"><b>教师话术：</b>「回告写两遍：一遍写给以后翻仓库的人，一遍写给那个提问题的人。少一遍，这个口子就关上了。」</div>
+        <p class="stu">学生活动：至少一条走完 issue → PR → 合并 → 回告，两处回告都留证据。</p>
+      </div>
+
+      <div class="phase">
+        <h3>本课验证（三步走）<span class="time">8 分钟</span></h3>
+        <p>① 自核：照本课验收条目逐条判，每条配一个证据（截图、录屏或一句话）；② 换人：把分诊会的结论拿给没参加分诊的同学看：他看完能不能说出「为什么这条接、那条不接」，你只观察不开口；③ 只改卡点再复测：改完拿同一个人再测一次，只看他卡的地方还在不在。</p>
+        <div class="say"><b>教师话术：</b>「分诊的结论写得别人看不懂，下次还得重新吵一遍。结论是留给下一届的。」</div>
+        <p class="stu">学生活动：记三样：自核过了几条、他卡在哪、复测后还在不在。</p>
+      </div>
+
+      <div class="phase">
+        <h3>收束：外部反馈成了团队资产<span class="time"></span></h3>
+        <p>数一数这节收到几条、接了几条、不接几条、走完闭环几条。再问：哪一条让我们发现了一个流程缺口。</p>
+        <div class="say"><b>教师话术：</b>「外面的一句话，现在变成了仓库里的一条记录、一次评审、一句回告。这就是团队比个人强的地方。」</div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="card">
+    <h2><span class="idx">5</span>学生验收清单</h2>
+    <div class="chk">
+      <div class="t">任务结束时，每个学生应当：</div>
+      <ul>
+        <li>把班级仓库链接发到至少两个班外渠道，问法具体（三件事），有截图</li>
+        <li>班级仓库收到外部反馈 ≥3 条，全部写进 issue 区，标题或正文标了「来源：外部人 X」，原话照抄</li>
+        <li>开过分诊会，每条外部 issue 都有结论：接／不接（写理由）／拆成几条／待定（写缺什么信息）</li>
+        <li>至少一条外部反馈走完 issue → PR → 评审 → 合并</li>
+        <li>合并后在 issue 里关单回告，并在外部人所在的渠道回告本人，两处都留证据</li>
+        <li>能说清第三章这一节与第四章的差别：这一节练的是「外面的话怎么进团队流程」，第四章练的是「你一个人对陌生人」</li>
+        <li>本课验证三步走完：自核逐条有证据、换一个人上手过、只改卡点并复测（记下三样）</li>
+      </ul>
+    </div>
+    <div class="warn"><b>常见问题预判：</b><br>
+    · 「拉不到班外的人」——别班同学、玩过你游戏的朋友、你所在的一个群、线上社区，四条路任两条；实在不行去别人的开源仓库提一条真 issue，再请对方来看看你的。<br>
+    · 「他私聊我，我就顺手改了」——本课规定当天不许动手，先写 issue；已经改了的补写 issue 并在里面说明「已改，来源 X」。<br>
+    · 「他说的我判断不了对错」——分诊会就是干这个的；判不了就标「待定」并写清还缺什么信息。<br>
+    · 「不接会不会不礼貌」——不接要写理由并礼貌回告，比含糊拖着强。<br>
+    · 「外部人后来又提了新的」——照样进 issue 区，不许变成私聊连载。<br>
+    · 「这跟第四章什么区别」——这一节的外部人可以是朋友、别班同学；第四章必须是真实陌生人，而且仓库是你自己的。</div>
+  </div>
+
+  <div class="foot">教师备课用 · 配合学生讲义 team/lesson-4.html · 第三章 3.4 · 本章收官</div>
+
+</div>
+</body>
+</html>

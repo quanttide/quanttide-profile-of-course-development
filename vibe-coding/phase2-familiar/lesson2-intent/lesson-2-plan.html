@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#0f1622">
+<title>第二章 2.2 教案 · 意图：这一版做什么、不做什么</title>
+<style>
+  :root{
+    --night:#0f1622; --night2:#263b5e; --blue:#3f6fb0; --blue-l:#7fc0ff;
+    --gold:#f2b84b; --cream:#eef3f9; --ink:#1e2b3d; --sub:#62748c; --green:#3a9d6e;
+    --red:#d9534f;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  body{
+    min-height:100vh;min-height:100dvh;
+    background:linear-gradient(170deg,var(--night) 0%,#182842 55%,#37527d 100%);
+    background-attachment:fixed;
+    font-family:"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",-apple-system,BlinkMacSystemFont,sans-serif;
+    color:var(--ink);padding:22px 14px 44px;
+  }
+  .wrap{max-width:760px;margin:0 auto}
+
+  .hero{text-align:center;color:var(--cream);padding:12px 6px 22px}
+  .kicker{display:inline-block;font-size:12px;letter-spacing:.2em;color:var(--gold);
+    border:1px solid rgba(242,184,75,.5);border-radius:999px;padding:5px 14px;margin-bottom:14px}
+  .hero h1{font-size:28px;line-height:1.35;margin:0 0 8px;font-weight:800}
+  .hero .sub{font-size:14px;color:rgba(238,243,249,.8);margin:0 0 6px}
+
+  .card{background:var(--cream);border-radius:18px;padding:20px 22px;
+    box-shadow:0 18px 44px rgba(0,0,0,.32);margin-bottom:14px}
+  .card h2{font-size:19px;margin:0 0 14px;font-weight:800;display:flex;align-items:center;gap:9px}
+  .card h2 .idx{display:inline-flex;align-items:center;justify-content:center;
+    flex:0 0 26px;height:26px;border-radius:8px;background:var(--blue);color:#fff;font-size:14px}
+  .card h3{font-size:15px;margin:18px 0 8px;color:var(--blue);font-weight:800}
+
+  .thesis{background:linear-gradient(135deg,#fff8e6,#fdecc4);
+    border:1px solid rgba(242,184,75,.5);border-left:5px solid var(--gold);
+    border-radius:14px;padding:16px 18px}
+  .thesis .big{font-size:21px;font-weight:800;color:#6b4b12;line-height:1.5;margin-bottom:10px}
+  .thesis .big em{color:#c8861a;font-style:normal}
+  .thesis p{font-size:14px;color:#7a5a24;line-height:1.75;margin:6px 0 0}
+
+  table{width:100%;border-collapse:collapse;font-size:13.5px;margin-top:4px}
+  th,td{border:1px solid #dfe6f0;padding:9px 11px;text-align:left;line-height:1.6;vertical-align:top}
+  thead th{background:#eaf1fa;color:#33547f;font-weight:800;font-size:12.5px}
+  tbody td:first-child{font-weight:800;color:#41536b;background:#f7f9fc;width:112px}
+  tbody td:nth-child(2){color:#7d8b9e}
+  tbody td:nth-child(3){color:#1e2b3d;font-weight:700;background:#f6fafe}
+  table.plain tbody td:first-child{width:auto;color:#41536b}
+  table.plain tbody td:nth-child(2){color:#4a5b70;font-weight:400}
+  table.plain tbody td:nth-child(3){color:#4a5b70;font-weight:400;background:#fff}
+
+  .flow{counter-reset:t}
+  .phase{position:relative;padding:0 0 18px 42px;border-left:2px solid #d5e0ee;margin-left:13px}
+  .phase:last-child{border-left-color:transparent;padding-bottom:0}
+  .phase::before{content:counter(t);counter-increment:t;
+    position:absolute;left:-14px;top:-2px;width:26px;height:26px;border-radius:50%;
+    background:var(--blue);color:#fff;font-size:13px;font-weight:800;
+    display:flex;align-items:center;justify-content:center}
+  .phase h3{margin:0 0 4px;font-size:15.5px;color:var(--ink)}
+  .phase .time{font-size:12px;color:var(--gold);font-weight:800;margin-left:8px}
+  .phase p{font-size:13.5px;line-height:1.7;margin:5px 0;color:#4a5b70}
+  .phase .say{background:#f4f8fd;border-left:3px solid var(--blue-l);border-radius:0 8px 8px 0;
+    padding:9px 12px;font-size:13px;color:#33547f;line-height:1.7;margin:8px 0}
+  .phase .say b{color:var(--blue)}
+  .phase .stu{font-size:12.5px;color:var(--green);font-weight:700}
+
+  ul.pts{margin:6px 0 0;padding-left:20px}
+  ul.pts li{font-size:13.5px;line-height:1.85;color:#4a5b70;margin-bottom:3px}
+  ul.pts li b{color:var(--ink)}
+
+  .chk{background:#eaf7f0;border:1px solid #bfe3ce;border-radius:12px;padding:13px 15px}
+  .chk .t{font-size:13px;font-weight:800;color:#2a7a55;margin-bottom:7px}
+  .chk ul{margin:0;padding-left:19px}
+  .chk li{font-size:13.5px;line-height:1.8;color:#33624c}
+
+  .warn{background:#fdf0ee;border:1px solid #f0c4bd;border-left:4px solid var(--red);
+    border-radius:10px;padding:12px 14px;font-size:13px;color:#8a4239;line-height:1.75;margin-top:10px}
+  .warn b{color:#b03a2e}
+
+  .quote{background:var(--night);border-radius:12px;padding:16px 18px;color:#cfe8ff;
+    font-size:14px;line-height:1.8;text-align:center;margin-top:4px}
+  .quote b{color:var(--gold)}
+
+  .compare{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap}
+  .compare .side{flex:1 1 220px;border-radius:12px;padding:13px 14px;font-size:13.5px;line-height:1.7}
+  .compare .l{background:#eef2f8;border:1px solid #d8e2ef}
+  .compare .r{background:#e8f2fc;border:1px solid #bcd7f2}
+  .compare .side b{display:block;font-size:14px;margin-bottom:6px}
+  .compare .l b{color:#7a8aa0}
+  .compare .r b{color:var(--blue)}
+  .compare .tag{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.08em;
+    color:var(--sub);background:#fff;border:1px solid #d8e2ef;border-radius:999px;
+    padding:1px 8px;margin-bottom:6px}
+
+  .foot{text-align:center;color:rgba(238,243,249,.72);font-size:12.5px;margin-top:22px;line-height:1.6}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<div class="hero">
+    <span class="kicker">氛围编程课 · 教师教案 · 第二章 · 为熟人做</span>
+    <h1>2.2 意图 · 取舍由你署名</h1>
+    <p class="sub">核心：把需求砍成一个这一版真能做完的东西，砍的那一刻由你负责，不是 AI</p>
+    <p class="sub">产出：一页编程意图文档</p>
+  </div>
+
+  <div class="card">
+    <h2><span class="idx">1</span>本课之本</h2>
+    <div class="thesis">
+      <div class="big">需求都想要，一版只能做<em>三件</em>。<br>砍掉的那些，才是你的<em>判断</em>。</div>
+      <p>上一课拿回一页需求，学生会本能地想「这些都做」。这一课教他把需求变成一版可做完的东西：做哪些、不做哪些、凭什么。</p>
+      <p>意图文档与规格书的区别先讲清：意图说「做什么、为什么是这些」，规格说「每一件具体长什么样、怎么算做完」。意图没定就写规格，会写出一份什么都有的功能清单。</p>
+    </div>    <div class="compare">
+      <div class="side l"><span class="tag">没有意图</span><b>功能清单</b>
+        什么都做 → 一版做不完 → 没时间验证<br>被需求牵着走，最后谁都不满意
+      </div>
+      <div class="side r"><span class="tag">有意图</span><b>取舍判断</b>
+        做三件、不做五件，各有理由<br>做完能指着说「这版就为这件事」
+      </div>
+    </div>
+    <div class="warn"><b>「不做」栏必须是学生自己划的。</b>可以问 AI「如果我只能做三件，按他的处境你建议删哪几件」拿候选，但最后划哪几笔、给什么理由，学生署名。被问到「为什么不做」答不上来的，就是没判断，打回重写。</div>
+  </div>
+
+  <div class="card">
+    <h2><span class="idx">2</span>意图文档五个格子（一页写完）</h2>
+    <table class="plain">
+      <thead><tr><th>格子</th><th>写什么</th><th>怎么算合格</th></tr></thead>
+      <tbody>
+        <tr><td>一句话目标</td><td>这一版要让他做成哪一件事</td><td>读完能想象他做完之后的样子</td></tr>
+        <tr><td>这一版做</td><td>≤3 件，按先做哪件排</td><td>每件都能在四五十分钟内做完</td></tr>
+        <tr><td>这一版不做</td><td>至少 3 件，每件一句为什么不做</td><td>理由落在处境或时间上，不落在「太难了」</td></tr>
+        <tr><td>怎么算做成</td><td>一句能指着验证的话，不许用形容词</td><td>换个人照着这句话也能判断做没做</td></tr>
+        <tr><td>谁说了算</td><td>需求人怎么参与验收、什么时候看</td><td>写明第几课给他看、看什么</td></tr>
+        </tbody>
+    </table>
+  </div>
+
+  <div class="card">
+    <h2><span class="idx">3</span>教学目标</h2>
+    <ul class="pts">
+      <li><b>知识目标</b>：分清意图与规格；知道一版只做三件是为了能验证，不是为了省事。</li>
+      <li><b>技能目标</b>：能把需求砍成三件并给出理由；能把「怎么算做成」写成一句可验的话。</li>
+      <li><b>认知目标</b>：意识到取舍是这门课里唯一不能外包给 AI 的部分。</li>
+      <li><b>情感目标</b>：敢于当面告诉需求人「这一版不做这件事」，并说清为什么。</li>
+    </ul>
+    <h3>教学重点与难点</h3>
+    <ul class="pts">
+      <li><b>重点</b>：「不做」栏至少三条，每条有理由。这是判断力的落点。</li>
+      <li><b>难点一 · 判据写成形容词</b>：「好用」「流畅」「美观」一律打回，改成能指着验的话——「她能在药盒界面上一眼看出哪格今天没吃」。</li>
+      <li><b>难点二 · 需求人当场加需求</b>：这正好是训练场。学生可以说「这版先不做，下次一起」，也可以选择改需求——但要意识到自己在改，并回去改 2.1 的文档。</li>
+      <li><b>难点三 · 三件都做不完</b>：允许砍到两件；不许为了显得多而把三件写成三句空话。</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2><span class="idx">4</span>教学流程</h2>
+    <div class="flow">
+
+      <div class="phase">
+        <h3>回看需求，数一数他提了几件事<span class="time">6 分钟</span></h3>
+        <p>把 2.1 的需求文档摊开，把里面提到的麻烦一条条数出来——通常有五六件。再问一句：一版做几件？</p>
+        <div class="say"><b>教师话术：</b>「他的麻烦有六件，你能做完几件？说实话。做不完的不是没本事，是没取舍。」</div>
+        <p class="stu">学生活动：数出需求里的麻烦条目，标出哪一件是「他最烦的那一件」。</p>
+      </div>
+
+      <div class="phase">
+        <h3>定三件，划不做<span class="time">12 分钟</span></h3>
+        <p>先定「最烦那一件」必须做；再补两件能连带解决的；其余进「不做」，每件写一句理由。</p>
+        <div class="say"><b>可以这样问 AI（要候选，别要结论）：</b><code>这是他的处境和六件麻烦。如果这一版只做三件，你给出两套不同的组合，每套说明先做哪件、为什么，并指出每套各自放弃的是什么。最后由我决定。</code></div>
+        <p class="stu">学生活动：写下自己的三件与不做清单，每件不做都配一句理由。</p>
+      </div>
+
+      <div class="phase">
+        <h3>把「怎么算做成」写成一句话<span class="time">8 分钟</span></h3>
+        <p>训练写判据：不许形容词，要能指着验。先让学生互写对方的判据——同桌看完句子就能判断做没做，才算过。</p>
+        <div class="say"><b>教师话术：</b>「『好用』不是判据，是你和需求人之间的客气话。判据长这样：她能在一屏里看出今天哪格药没吃。」</div>
+        <p class="stu">学生活动：写判据 → 交给同桌按判据判一次 → 判不了就重写。</p>
+      </div>
+
+      <div class="phase">
+        <h3>念给需求人听（本轮反馈）<span class="time">课外 + 下节课前 8 分钟</span></h3>
+        <p>拿意图文档给需求人看，念「做」也念「不做」。</p>
+        <div class="say"><b>只问一句：</b>「这样取舍你同意吗？」他说「怎么这个不做」很正常——把理由说清楚，或者当着他的面改意图文档。两种都行，含糊过去不行。</div>
+        <p class="stu">学生活动：记下他怎么回应，尤其是他对「不做」那几件的反应。</p>
+      </div>
+
+      <div class="phase">
+        <h3>本课验证（三步走）<span class="time">8 分钟</span></h3>
+        <p>① 自核：照本课验收条目逐条判，每条配一个证据（截图、录屏或一句话）；② 换人：需求人 + 一个没参与的人，一起看「不做」那几件，问他们为什么不做，你只观察不开口；③ 只改卡点再复测：改完拿同一个人再测一次，只看他卡的地方还在不在。</p>
+        <div class="say"><b>教师话术：</b>「取舍只有被别人质疑过一次，才是真的取舍。没人反对的『不做』，通常是你自己没想清。」</div>
+        <p class="stu">学生活动：记三样：自核过了几条、他卡在哪、复测后还在不在。</p>
+      </div>
+
+      <div class="phase">
+        <h3>收束：这份文档就是你这一章的合同<span class="time">4 分钟</span></h3>
+        <p>意图文档定完，后面每一课都回来对一次：我现在做的是不是这三件。跑偏了就是违约。</p>
+        <div class="say"><b>教师话术：</b>「从今天起，你不再问『我还能做什么』，只问『这三件做完了没』。」</div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="card">
+    <h2><span class="idx">5</span>学生验收清单</h2>
+    <div class="chk">
+      <div class="t">任务结束时，每个学生应当：</div>
+      <ul>
+        <li>一页意图文档，五个格子齐全</li>
+        <li>「这一版做」不超过三件，且按先后排了序</li>
+        <li>「这一版不做」至少三件，每件都有理由，理由落在他的处境或时间上</li>
+        <li>「怎么算做成」是一句能指着验的话，同桌按它判过一次</li>
+        <li>需求人看过、并且对「不做」里至少一件表过态；你记下了他的原话</li>
+        <li>能说出这一版最要紧的那一件事是什么，以及为什么是它</li>
+        <li>本课验证三步走完：自核逐条有证据、换一个人上手过、只改卡点并复测（记下三样）</li>
+      </ul>
+    </div>
+    <div class="warn"><b>常见问题预判：</b><br>
+    · 「三件太少，我朋友会觉得我没做事」——少而做完的版本能拿去验证，多而没做完的什么都验证不了；这句话当堂讲。<br>
+    · 「我不知道该砍哪件」——回到需求第三段：他卡住那一下的代价最大的是哪件，先做那件。<br>
+    · 「需求人不同意怎么办」——他不同意就当面改，改完回去补 2.1 的一句原话；不许嘴上答应、文档不改。<br>
+    · 「判据还是写成了形容词」——逼一句：「换个人照这句话能不能判？」不能就重写。<br>
+    · 「能不能边做边改意图」——可以，但每次改都要在文档里留一行日期与理由，不然会越做越散。</div>
+  </div>
+
+  <div class="foot">教师备课用 · 配合学生讲义 familiar/lesson-2.html · 第二章 2.2</div>
+
+</div>
+</body>
+</html>

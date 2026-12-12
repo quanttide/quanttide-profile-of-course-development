@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#0f1622">
+<title>第二章 2.1 教案 · 需求：先去问人，再谈做什么</title>
+<style>
+  :root{
+    --night:#0f1622; --night2:#263b5e; --blue:#3f6fb0; --blue-l:#7fc0ff;
+    --gold:#f2b84b; --cream:#eef3f9; --ink:#1e2b3d; --sub:#62748c; --green:#3a9d6e;
+    --red:#d9534f;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  body{
+    min-height:100vh;min-height:100dvh;
+    background:linear-gradient(170deg,var(--night) 0%,#182842 55%,#37527d 100%);
+    background-attachment:fixed;
+    font-family:"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",-apple-system,BlinkMacSystemFont,sans-serif;
+    color:var(--ink);padding:22px 14px 44px;
+  }
+  .wrap{max-width:760px;margin:0 auto}
+
+  .hero{text-align:center;color:var(--cream);padding:12px 6px 22px}
+  .kicker{display:inline-block;font-size:12px;letter-spacing:.2em;color:var(--gold);
+    border:1px solid rgba(242,184,75,.5);border-radius:999px;padding:5px 14px;margin-bottom:14px}
+  .hero h1{font-size:28px;line-height:1.35;margin:0 0 8px;font-weight:800}
+  .hero .sub{font-size:14px;color:rgba(238,243,249,.8);margin:0 0 6px}
+
+  .card{background:var(--cream);border-radius:18px;padding:20px 22px;
+    box-shadow:0 18px 44px rgba(0,0,0,.32);margin-bottom:14px}
+  .card h2{font-size:19px;margin:0 0 14px;font-weight:800;display:flex;align-items:center;gap:9px}
+  .card h2 .idx{display:inline-flex;align-items:center;justify-content:center;
+    flex:0 0 26px;height:26px;border-radius:8px;background:var(--blue);color:#fff;font-size:14px}
+  .card h3{font-size:15px;margin:18px 0 8px;color:var(--blue);font-weight:800}
+
+  .thesis{background:linear-gradient(135deg,#fff8e6,#fdecc4);
+    border:1px solid rgba(242,184,75,.5);border-left:5px solid var(--gold);
+    border-radius:14px;padding:16px 18px}
+  .thesis .big{font-size:21px;font-weight:800;color:#6b4b12;line-height:1.5;margin-bottom:10px}
+  .thesis .big em{color:#c8861a;font-style:normal}
+  .thesis p{font-size:14px;color:#7a5a24;line-height:1.75;margin:6px 0 0}
+
+  table{width:100%;border-collapse:collapse;font-size:13.5px;margin-top:4px}
+  th,td{border:1px solid #dfe6f0;padding:9px 11px;text-align:left;line-height:1.6;vertical-align:top}
+  thead th{background:#eaf1fa;color:#33547f;font-weight:800;font-size:12.5px}
+  tbody td:first-child{font-weight:800;color:#41536b;background:#f7f9fc;width:112px}
+  tbody td:nth-child(2){color:#7d8b9e}
+  tbody td:nth-child(3){color:#1e2b3d;font-weight:700;background:#f6fafe}
+  table.plain tbody td:first-child{width:auto;color:#41536b}
+  table.plain tbody td:nth-child(2){color:#4a5b70;font-weight:400}
+  table.plain tbody td:nth-child(3){color:#4a5b70;font-weight:400;background:#fff}
+
+  .flow{counter-reset:t}
+  .phase{position:relative;padding:0 0 18px 42px;border-left:2px solid #d5e0ee;margin-left:13px}
+  .phase:last-child{border-left-color:transparent;padding-bottom:0}
+  .phase::before{content:counter(t);counter-increment:t;
+    position:absolute;left:-14px;top:-2px;width:26px;height:26px;border-radius:50%;
+    background:var(--blue);color:#fff;font-size:13px;font-weight:800;
+    display:flex;align-items:center;justify-content:center}
+  .phase h3{margin:0 0 4px;font-size:15.5px;color:var(--ink)}
+  .phase .time{font-size:12px;color:var(--gold);font-weight:800;margin-left:8px}
+  .phase p{font-size:13.5px;line-height:1.7;margin:5px 0;color:#4a5b70}
+  .phase .say{background:#f4f8fd;border-left:3px solid var(--blue-l);border-radius:0 8px 8px 0;
+    padding:9px 12px;font-size:13px;color:#33547f;line-height:1.7;margin:8px 0}
+  .phase .say b{color:var(--blue)}
+  .phase .stu{font-size:12.5px;color:var(--green);font-weight:700}
+
+  ul.pts{margin:6px 0 0;padding-left:20px}
+  ul.pts li{font-size:13.5px;line-height:1.85;color:#4a5b70;margin-bottom:3px}
+  ul.pts li b{color:var(--ink)}
+
+  .chk{background:#eaf7f0;border:1px solid #bfe3ce;border-radius:12px;padding:13px 15px}
+  .chk .t{font-size:13px;font-weight:800;color:#2a7a55;margin-bottom:7px}
+  .chk ul{margin:0;padding-left:19px}
+  .chk li{font-size:13.5px;line-height:1.8;color:#33624c}
+
+  .warn{background:#fdf0ee;border:1px solid #f0c4bd;border-left:4px solid var(--red);
+    border-radius:10px;padding:12px 14px;font-size:13px;color:#8a4239;line-height:1.75;margin-top:10px}
+  .warn b{color:#b03a2e}
+
+  .quote{background:var(--night);border-radius:12px;padding:16px 18px;color:#cfe8ff;
+    font-size:14px;line-height:1.8;text-align:center;margin-top:4px}
+  .quote b{color:var(--gold)}
+
+  .compare{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap}
+  .compare .side{flex:1 1 220px;border-radius:12px;padding:13px 14px;font-size:13.5px;line-height:1.7}
+  .compare .l{background:#eef2f8;border:1px solid #d8e2ef}
+  .compare .r{background:#e8f2fc;border:1px solid #bcd7f2}
+  .compare .side b{display:block;font-size:14px;margin-bottom:6px}
+  .compare .l b{color:#7a8aa0}
+  .compare .r b{color:var(--blue)}
+  .compare .tag{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.08em;
+    color:var(--sub);background:#fff;border:1px solid #d8e2ef;border-radius:999px;
+    padding:1px 8px;margin-bottom:6px}
+
+  .foot{text-align:center;color:rgba(238,243,249,.72);font-size:12.5px;margin-top:22px;line-height:1.6}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<div class="hero">
+    <span class="kicker">氛围编程课 · 教师教案 · 第二章 · 为熟人做</span>
+    <h1>2.1 需求 · 先看谁卡住了</h1>
+    <p class="sub">核心：要做什么不由你定，由他的处境定；这一课你只做一件事——弄明白他缺什么</p>
+    <p class="sub">这一章的台阶换的是：现实世界的真实需求</p>
+  </div>
+
+  <div class="card">
+    <h2><span class="idx">1</span>本课之本</h2>
+    <div class="thesis">
+      <div class="big">上一章你做的每个东西，都是为了<em>自己</em>。<br>这一章第一件事：找一个真人，弄明白他缺什么。</div>
+      <p>本章调研对象是身边的家人朋友。学生最容易犯的错是刚听完一句就开始想功能——那不是需求，那是你的想象。</p>
+      <p>这一课只有一份产出：一页需求文档。写清这个人是谁、他哪件事现在凑合着做、卡在哪、他自己想要什么。全文不许出现功能名。</p>
+    </div>    <div class="compare">
+      <div class="side l"><span class="tag">不是需求</span><b>你的想象</b>
+        「给奶奶做个健康提醒 App」<br>「给弟弟做个学英语的」<br>从功能出发，全是猜测
+      </div>
+      <div class="side r"><span class="tag">是需求</span><b>他的处境</b>
+        「奶奶一天吃六种药，常忘了哪几格吃过」<br>「弟弟背单词总在第三遍放弃」<br>从一件具体的事出发
+      </div>
+    </div>
+    <div class="warn"><b>这一课不许打开 AI 做东西。</b>AI 可以用来帮你把问题问得更好（例如让它列出「还有哪些我没想到要问的」），但不许让它替你编需求、编用户。需求只能从真人口里出来，AI 编的那些听着都像真的，学生分不出来。</div>
+  </div>
+
+  <div class="card">
+    <h2><span class="idx">2</span>需求文档四段（一页写完，不许排版美化）</h2>
+    <table class="plain">
+      <thead><tr><th>这一段写什么</th><th>写法</th><th>反例</th></tr></thead>
+      <tbody>
+        <tr><td>① 他是谁</td><td>名字、关系、一天大概怎么过。具体到你能给他打电话</td><td>「中老年人」「学生党」</td></tr>
+        <tr><td>② 他现在怎么做这件事</td><td>写他此刻凑合的办法，包括用了什么纸、什么本子、什么群</td><td>「效率很低」</td></tr>
+        <tr><td>③ 卡在哪，代价是什么</td><td>卡住那一下发生了什么，代价是钱、时间、还是丢脸</td><td>「体验不好」</td></tr>
+        <tr><td>④ 他想要什么（原话）</td><td>照抄他的原话，一个字不改；你自己的想法另起一行标「我说的」</td><td>「他需要一个智能系统」</td></tr>
+        </tbody>
+    </table>
+  </div>
+
+  <div class="card">
+    <h2><span class="idx">3</span>教学目标</h2>
+    <ul class="pts">
+      <li><b>知识目标</b>：分清「需求」与「方案」——需求是某人的处境，方案是你要做的东西；这一课只写处境。</li>
+      <li><b>技能目标</b>：能问出具体的处境（怎么做的、哪一下卡住、上次是什么时候），并把原话抄下来。</li>
+      <li><b>认知目标</b>：发现自己一开始想做的那个东西，和真人真正缺的往往不是一回事。</li>
+      <li><b>情感目标</b>：忍住不做，先把人弄明白。这份耐心是整章的地基。</li>
+    </ul>
+    <h3>教学重点与难点</h3>
+    <ul class="pts">
+      <li><b>重点</b>：拿到至少一句需求人的原话，而且那句话里有一件具体的事。</li>
+      <li><b>难点一 · 熟人会说「你随便做」</b>：换问法——不问「你想要什么」，问「上次这件事出岔子是什么时候」。具体的麻烦比抽象的愿望好问得多。</li>
+      <li><b>难点二 · 学生一开口就在提方案</b>：需求文档里禁止出现功能名，写了就划掉；划不掉说明还在想自己的东西。</li>
+      <li><b>难点三 · 只问了自家人</b>：确认对象是「身边的人但你不是他」——爸爸的店、奶奶的药、室友的社团都行，唯独不能是你自己。</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2><span class="idx">4</span>教学流程</h2>
+    <div class="flow">
+
+      <div class="phase">
+        <h3>开场：把方向掰过来<span class="time">8 分钟</span></h3>
+        <p>把上一章和这一章摆在一起讲：上一章所有东西都是给你自己的，这一章要替别人做。台阶只有一级——真人的真实需求。</p>
+        <div class="say"><b>教师话术：</b>「第一章你很自由，想做什么做什么。从今天起不自由了：你不许想做什么，你得先问。今天这一课，你一个字代码都不写，只去找一个人聊天。」</div>
+        <p class="stu">学生活动：认领一位家人或朋友，课内就发消息约时间。</p>
+      </div>
+
+      <div class="phase">
+        <h3>教怎么问：三个问题<span class="time">10 分钟</span></h3>
+        <p>教三个能问出处境的问题，学生照着问，不许自由发挥：</p>
+        <div class="say"><b>可以这样用 AI：</b><code>我要去问一位 68 岁的家人她每天吃药遇到的麻烦，只能问五个问题。帮我列出这五个问题，要求每个问题都能引出一件具体发生过的事，不要问「你想要什么功能」。</code>但拿回来的问题你得自己挑，别照念。</div>
+        <p class="stu">学生活动：写下自己准备问的三个问题，同桌互相念一遍，删掉带功能名的那些。</p>
+        <ul class="pts">
+          <li><b>上一次这件事出岔子是什么时候？</b>——把抽象愿望拉回一件具体的事。</li>
+          <li><b>你现在是怎么凑合的？</b>——掏出他正在用的本子、群、便签，比任何描述都准。</li>
+          <li><b>要是这件事明天就变简单了，你想省下哪一步？</b>——问出他真正烦的那一下。</li>
+        </ul>
+      </div>
+
+      <div class="phase">
+        <h3>学生实操：去问、去抄<span class="time">课内 15 分钟 + 课外完成</span></h3>
+        <p>打电话、发语音、当面问都行。要求抄到至少两句原话，其中一句必须带一件具体的事（时间、东西、数字）。</p>
+        <div class="say"><b>教师话术：</b>「不要记你的理解，记他的原话。原话里那些啰嗦的地方，往往就是真的地方。」</div>
+        <p class="stu">学生活动：抄原话，一句不改；自己的想法另起一行标「我说的」。</p>
+      </div>
+
+      <div class="phase">
+        <h3>本课验证（三步走）<span class="time">8 分钟</span></h3>
+        <p>① 自核：照本课验收条目逐条判，每条配一个证据（截图、录屏或一句话）；② 换人：一个没参与的人读你的需求文档，读完让他说「这个人缺什么」——说不出来就是没写清，你只观察不开口；③ 只改卡点再复测：改完拿同一个人再测一次，只看他卡的地方还在不在。</p>
+        <div class="say"><b>教师话术：</b>「需求文档也是要验的。他没读出你要他读出的那张脸，说明你写的是功能不是人。」</div>
+        <p class="stu">学生活动：记三样：自核过了几条、他卡在哪、复测后还在不在。</p>
+      </div>
+
+      <div class="phase">
+        <h3>写成四段，念给他听（本轮反馈）<span class="time">课外 + 下节课前 10 分钟</span></h3>
+        <p>按四段写成一页，然后念给需求人听——这是本章第一轮反馈。</p>
+        <div class="say"><b>只问一句：</b>「我理解的，是不是你要的？」他改一句你改一句；他说「差不多」就追问「哪一点不太一样」。改完在文档末尾记一句：他改了哪里。</div>
+        <p class="stu">学生活动：把定稿的一页发进群里，附一句「他改了什么」。</p>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="card">
+    <h2><span class="idx">5</span>学生验收清单</h2>
+    <div class="chk">
+      <div class="t">任务结束时，每个学生应当：</div>
+      <ul>
+        <li>需求文档一页，四段齐全，对象是一个真人（不是你自己）</li>
+        <li>至少两句需求人原话照抄，其中一句带一件具体发生过的麻烦</li>
+        <li>需求人本人听过你念的版本，并且改过至少一处；文档末尾记了改了什么</li>
+        <li>全文没有出现功能名或产品名（AI、App、系统、小程序这类词都算）</li>
+        <li>能说出你原本想做的东西，和现在这份需求差在哪</li>
+        <li>能说清你为什么把这个需求当回事（他卡的那一下，代价是什么）</li>
+        <li>本课验证三步走完：自核逐条有证据、换一个人上手过、只改卡点并复测（记下三样）</li>
+      </ul>
+    </div>
+    <div class="warn"><b>常见问题预判：</b><br>
+    · 「他说随便我做什么」——换问题：上次这事的岔子是哪一次。人讲麻烦永远比讲愿望具体。<br>
+    · 「我问了，他说的我想要做不了」——这一课不管能不能做，先记下来；做不了的在 2.2 的「不做」栏里写。<br>
+    · 「我家里没人可问」——室友、亲戚、社团同学、常去的店老板都算；实在没有，先找一个人观察他一天怎么过，记下三件他反复做的笨动作。<br>
+    · 「我能不能顺便做个小样给他看」——不行。做出来会立刻把注意力拉到你的方案上，这一课要的是处境。<br>
+    · 「他的需求太小了，做出来没意思」——小才好。一件小事做透，比一件大事做空强；越具体越能验收。</div>
+  </div>
+
+  <div class="foot">教师备课用 · 配合学生讲义 familiar/lesson-1.html · 第二章 2.1</div>
+
+</div>
+</body>
+</html>

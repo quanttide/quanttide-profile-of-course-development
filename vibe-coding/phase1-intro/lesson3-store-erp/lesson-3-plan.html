@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#0f1622">
+<title>第一章 课时 3 · 从游戏到真店：看板与 ERP</title>
+<style>
+  :root{
+    --night:#0f1622; --night2:#263b5e; --blue:#3f6fb0; --blue-l:#7fc0ff;
+    --gold:#f2b84b; --cream:#eef3f9; --ink:#1e2b3d; --sub:#62748c; --green:#3a9d6e;
+    --red:#d9534f;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  body{
+    min-height:100vh;min-height:100dvh;
+    background:linear-gradient(170deg,var(--night) 0%,#182842 55%,#37527d 100%);
+    background-attachment:fixed;
+    font-family:"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",-apple-system,BlinkMacSystemFont,sans-serif;
+    color:var(--ink);padding:22px 14px 44px;
+  }
+  .wrap{max-width:760px;margin:0 auto}
+
+  .hero{text-align:center;color:var(--cream);padding:12px 6px 22px}
+  .kicker{display:inline-block;font-size:12px;letter-spacing:.2em;color:var(--gold);
+    border:1px solid rgba(242,184,75,.5);border-radius:999px;padding:5px 14px;margin-bottom:14px}
+  .hero h1{font-size:28px;line-height:1.35;margin:0 0 8px;font-weight:800}
+  .hero .sub{font-size:14px;color:rgba(238,243,249,.8);margin:0 0 6px}
+
+  .card{background:var(--cream);border-radius:18px;padding:20px 22px;
+    box-shadow:0 18px 44px rgba(0,0,0,.32);margin-bottom:14px}
+  .card h2{font-size:19px;margin:0 0 14px;font-weight:800;display:flex;align-items:center;gap:9px}
+  .card h2 .idx{display:inline-flex;align-items:center;justify-content:center;
+    flex:0 0 26px;height:26px;border-radius:8px;background:var(--blue);color:#fff;font-size:14px}
+  .card h3{font-size:15px;margin:18px 0 8px;color:var(--blue);font-weight:800}
+
+  .thesis{background:linear-gradient(135deg,#fff8e6,#fdecc4);
+    border:1px solid rgba(242,184,75,.5);border-left:5px solid var(--gold);
+    border-radius:14px;padding:16px 18px}
+  .thesis .big{font-size:21px;font-weight:800;color:#6b4b12;line-height:1.5;margin-bottom:10px}
+  .thesis .big em{color:#c8861a;font-style:normal}
+  .thesis p{font-size:14px;color:#7a5a24;line-height:1.75;margin:6px 0 0}
+
+  table{width:100%;border-collapse:collapse;font-size:13.5px;margin-top:4px}
+  th,td{border:1px solid #dfe6f0;padding:9px 11px;text-align:left;line-height:1.6;vertical-align:top}
+  thead th{background:#eaf1fa;color:#33547f;font-weight:800;font-size:12.5px}
+  tbody td:first-child{font-weight:800;color:#41536b;background:#f7f9fc;width:112px}
+  tbody td:nth-child(2){color:#7d8b9e}
+  tbody td:nth-child(3){color:#1e2b3d;font-weight:700;background:#f6fafe}
+  table.plain tbody td:first-child{width:auto;color:#41536b}
+  table.plain tbody td:nth-child(2){color:#4a5b70;font-weight:400}
+  table.plain tbody td:nth-child(3){color:#4a5b70;font-weight:400;background:#fff}
+
+  .flow{counter-reset:t}
+  .phase{position:relative;padding:0 0 18px 42px;border-left:2px solid #d5e0ee;margin-left:13px}
+  .phase:last-child{border-left-color:transparent;padding-bottom:0}
+  .phase::before{content:counter(t);counter-increment:t;
+    position:absolute;left:-14px;top:-2px;width:26px;height:26px;border-radius:50%;
+    background:var(--blue);color:#fff;font-size:13px;font-weight:800;
+    display:flex;align-items:center;justify-content:center}
+  .phase h3{margin:0 0 4px;font-size:15.5px;color:var(--ink)}
+  .phase .time{font-size:12px;color:var(--gold);font-weight:800;margin-left:8px}
+  .phase p{font-size:13.5px;line-height:1.7;margin:5px 0;color:#4a5b70}
+  .phase .say{background:#f4f8fd;border-left:3px solid var(--blue-l);border-radius:0 8px 8px 0;
+    padding:9px 12px;font-size:13px;color:#33547f;line-height:1.7;margin:8px 0}
+  .phase .say b{color:var(--blue)}
+  .phase .stu{font-size:12.5px;color:var(--green);font-weight:700}
+
+  ul.pts{margin:6px 0 0;padding-left:20px}
+  ul.pts li{font-size:13.5px;line-height:1.85;color:#4a5b70;margin-bottom:3px}
+  ul.pts li b{color:var(--ink)}
+
+  .chk{background:#eaf7f0;border:1px solid #bfe3ce;border-radius:12px;padding:13px 15px}
+  .chk .t{font-size:13px;font-weight:800;color:#2a7a55;margin-bottom:7px}
+  .chk ul{margin:0;padding-left:19px}
+  .chk li{font-size:13.5px;line-height:1.8;color:#33624c}
+
+  .warn{background:#fdf0ee;border:1px solid #f0c4bd;border-left:4px solid var(--red);
+    border-radius:10px;padding:12px 14px;font-size:13px;color:#8a4239;line-height:1.75;margin-top:10px}
+  .warn b{color:#b03a2e}
+
+  .quote{background:var(--night);border-radius:12px;padding:16px 18px;color:#cfe8ff;
+    font-size:14px;line-height:1.8;text-align:center;margin-top:4px}
+  .quote b{color:var(--gold)}
+
+  .compare{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap}
+  .compare .side{flex:1 1 220px;border-radius:12px;padding:13px 14px;font-size:13.5px;line-height:1.7}
+  .compare .l{background:#eef2f8;border:1px solid #d8e2ef}
+  .compare .r{background:#e8f2fc;border:1px solid #bcd7f2}
+  .compare .side b{display:block;font-size:14px;margin-bottom:6px}
+  .compare .l b{color:#7a8aa0}
+  .compare .r b{color:var(--blue)}
+  .compare .tag{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.08em;
+    color:var(--sub);background:#fff;border:1px solid #d8e2ef;border-radius:999px;
+    padding:1px 8px;margin-bottom:6px}
+
+  .foot{text-align:center;color:rgba(238,243,249,.72);font-size:12.5px;margin-top:22px;line-height:1.6}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<div class="hero">
+    <span class="kicker">氛围编程课 · 教师教案 · 第一章 · 现实段</span>
+    <h1>课时 3 · 看板能看，ERP 能记</h1>
+    <p class="sub">核心：游戏里那几个数就是店的数——先是看得见（看板），再是记得住（ERP）</p>
+    <p class="sub">现实段一课走完：去掉玩法 → 换成真实指标 → 让一笔订单能扣掉库存</p>
+    <p class="sub">约 50 分钟，可分两段上：看板一段、ERP 一段</p>
+  </div>
+
+  <div class="card">
+    <h2><span class="idx">1</span>本课之本</h2>
+    <div class="thesis">
+      <div class="big">游戏里叫「得分」，店里叫<em>营业额</em>；游戏里点一下加一，店里<em>录一单少一份</em>。</div>
+      <p>前半段把课时 2 的咖啡店游戏从「能玩」改成「能用」：去掉玩法，换成今日营业额、客流、库存这些真实指标。学生亲眼看到同一批数字只是换了名字。</p>
+      <p>后半段补上缺的那一环：看板的数是别人算好喂给它的，真店里得有人录。记一笔订单、库存跟着少一份、卖到临界要报警——这一步叫 ERP。</p>
+      <p>到下课，学生做的东西一头连着游戏里的店，一头连着真店的后台：现实与虚构的界限当场变模糊。</p>
+    </div>    <div class="compare">
+      <div class="side l"><span class="tag">看板</span><b>看得见</b>
+        数从游戏搬来，是示例数据<br>一眼看出今天生意好不好<br>第一屏三个数 + 一条预警
+      </div>
+      <div class="side r"><span class="tag">ERP</span><b>记得住</b>
+        数自己一条条录<br>录一单，库存跟着扣<br>能做成一笔真账
+      </div>
+    </div>
+    <div class="warn"><b>ERP 只做三件事，别做完整系统。</b>学生一听就上采购、会员、排班、财务报表——一节课做不完，做完也验不了。三件：<b>记一笔订单</b>（卖了几杯、什么、多少钱）、<b>扣库存</b>（卖一杯豆子少一份）、<b>缺货预警</b>（低于阈值报警）。其余写进「这一版不做」，当堂念出来就锁死。</div>
+  </div>
+
+  <div class="card">
+    <h2><span class="idx">2</span>两段的验收口径（前半段看板，后半段 ERP）</h2>
+    <table class="plain">
+      <thead><tr><th>阶段</th><th>要做到什么</th><th>错了会怎样</th></tr></thead>
+      <tbody>
+        <tr><td>看板 · 换指标</td><td>去掉玩法，只留营业额、客流、库存、趋势</td><td>还带着玩法，等于又做了个游戏</td></tr>
+        <tr><td>看板 · 一屏一件事</td><td>第一屏只有三个关键数 + 一条预警，趋势与明细往下滚</td><td>九宫格平铺，等于一个都没看见</td></tr>
+        <tr><td>ERP · 记订单</td><td>新增一条记录：时间、品名、数量、金额</td><td>金额算错，一天营业额就是错的</td></tr>
+        <tr><td>ERP · 扣库存</td><td>同一笔订单提交后，对应原料余量减少</td><td>库存不跟着动，这单记了也白记</td></tr>
+        <tr><td>ERP · 缺货预警</td><td>余量低于当天预计用量时第一屏报警</td><td>没有预警，还是得天天翻库存页</td></tr>
+        </tbody>
+    </table>
+  </div>
+
+  <div class="card">
+    <h2><span class="idx">3</span>教学目标</h2>
+    <ul class="pts">
+      <li><b>知识目标</b>：分清「看」与「记」——看板消费数据，ERP 生产数据；没有录入，看板上的数就是假的。</li>
+      <li><b>技能目标</b>：能带用途下指令（去掉玩法、点名真实指标、数据先用示例）；能把「记什么、扣什么、什么时候报警」说成规格。</li>
+      <li><b>认知目标</b>：发现「游戏里的点一下」与「真店里的一笔账」是同一个动作，只是要留痕、要能追。</li>
+      <li><b>情感目标</b>：接受录入是笨功夫——一桩生意就是由这些笨动作组成的。</li>
+    </ul>
+    <h3>教学重点与难点</h3>
+    <ul class="pts">
+      <li><b>重点</b>：让学生自己对照出「数字没变，只是名字变了」；再让库存跟着订单动——只存订单不扣库存，等于又做了一个看板。</li>
+      <li><b>难点一 · 以为要从零做新东西</b>：看板的指标全来自他自己的游戏，不是新发明的。</li>
+      <li><b>难点二 · 什么都想做</b>：ERP 砍到三件事，「这一版不做」当堂念出来。</li>
+      <li><b>难点三 · 数据造假感太强</b>：不要求真店数据，但要「像真的」——用自己常喝那杯的真实价格、真实杯量，20 单按一天的真实节奏录。</li>
+      <li><b>难点四 · 报警不会定阈值</b>：别问 AI 要标准答案，让学生自己说「一天大概用几份豆子，剩几份就该补」。</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2><span class="idx">4</span>教学流程</h2>
+    <div class="flow">
+
+      <div class="phase">
+        <h3>开场：回到你的咖啡店<span class="time">4 分钟</span></h3>
+        <p>打开课时 2 做的咖啡店游戏玩两局，数一数自己一直在盯哪几个数。</p>
+        <div class="say"><b>教师话术：</b>「先开你课时 2 做的咖啡店。数一数——你一直在盯哪几个数？」</div>
+        <p class="stu">学生活动：打开咖啡店游戏，说出自己盯着的数。</p>
+      </div>
+
+      <div class="phase">
+        <h3>点破映射<span class="time">6 分钟</span></h3>
+        <p>逐行对照：今天赚了多少钱→今日营业额；来了多少客人→客流量；货卖光了没→库存预警；关卡、得分→近 7 天趋势。数字还是那批数字，只是从玩具换成了生意。</p>
+        <div class="say"><b>教师话术：</b>「游戏里叫『得分』的，真实门店叫『营业额』；叫『来客』的，叫『客流量』。」</div>
+        <p class="stu">学生活动：说出至少 3 组「游戏名 → 真实名」。</p>
+      </div>
+
+      <div class="phase">
+        <h3>一句话换成看板<span class="time">8 分钟</span></h3>
+        <p>复制提示词发送，三件事：① 去掉玩法 ② 点名真实指标 ③ 数据先用示例。拿链接。</p>
+        <div class="say"><b>发给 AI 的话：</b><code>把这个游戏改成门店经营看板：去掉所有玩法，只留今日营业额、客流量、客单价、库存预警、近 7 天趋势。数据先用示例。指标要和原游戏里的数值一一对应。</code></div>
+        <p class="stu">学生活动：复制 → 粘贴 → 等待 → 拿链接。</p>
+      </div>
+
+      <div class="phase">
+        <h3>整理设计：一屏一件事<span class="time">6 分钟</span></h3>
+        <p>看板最容易犯的错是九宫格平铺。按「先看结论、再看过程、再看明细」重排，第一屏只留三件事：今天营业额、今天客流、一条需要马上处理的预警。</p>
+        <div class="say"><b>发给 AI 的原话：</b><code>这个页面一屏塞了太多信息。按「渐进式披露」重排：把用户从进入到看明白分成有先后的几幕，每一幕只讲一件事；第一屏只留今天营业额、今天客流、一条需要马上处理的预警；趋势与明细往下滚才出现。不加新功能，只重排。</code></div>
+        <p class="stu">学生活动：按四条对一遍：第一屏只有三个数和一个预警 / 往下才是趋势与明细 / 一眼能答今天生意好不好 / 指标仍与游戏数值对应。</p>
+      </div>
+
+      <div class="phase">
+        <h3>对比验证<span class="time">4 分钟</span></h3>
+        <p>游戏和看板两个页面对照着看，让学生自己找答案：没变的是营业额、客流、库存——同一批数；变了的是从「点着玩」变成「一眼看」。</p>
+        <div class="say"><b>教师话术：</b>「看板上的数，你在游戏里见过吗？——你没有发明任何新东西，你把已经会看的数搬到了真实场景。」</div>
+        <p class="stu">学生活动：对照游戏与看板，确认指标同源。</p>
+      </div>
+
+      <div class="phase">
+        <h3>从看板到 ERP：让它能记账<span class="time">10 分钟</span></h3>
+        <p>问一句：这些数是谁录进去的？学生发现自己一次都没录过。然后定最小闭环三件事，其余写进「这一版不做」。</p>
+        <div class="say"><b>发给 AI 的规格：</b><code>在这个看板基础上加后台。只做三件事：① 记一笔订单：时间、品名、数量、单价、金额，能列表看；② 每记一笔，自动扣掉对应原料的库存（一份拿铁扣一份豆子和一份奶）；③ 原料余量低于我设的阈值时，首页顶部出现红色预警。不要做采购、会员、排班、财务报表。数据存在本地，刷新不丢。</code></div>
+        <p class="stu">学生活动：写出自己的三件事：扣什么、阈值多少、这一版不做什么。</p>
+      </div>
+
+      <div class="phase">
+        <h3>自己录 20 单<span class="time">8 分钟</span></h3>
+        <p>一单一单录，按真实一天的节奏（早上三单、午市八单）。录完对三件事：营业额与手算一致、库存确实少了、卖到临界会报警。</p>
+        <div class="say"><b>教师话术：</b>「录单这一步没有 AI 能替你，它是你店里的事。这 20 单就是你这门生意第一次真实的流水。」</div>
+        <p class="stu">学生活动：录 20 单 → 手算对照 → 查库存 → 触发一次预警。</p>
+      </div>
+
+      <div class="phase">
+        <h3>本课验证（三步走）<span class="time">8 分钟</span></h3>
+        <p>① 自核：照本课五条验收逐条判，每条配一个证据（截图或一句话）；② 换人：找一个没看过这版的人，让他自己录三单、自己看一眼板，你不许指路；③ 只改卡点再复测：改完拿同一个人再试一次。</p>
+        <div class="say"><b>教师话术：</b>「真人只给两三分钟，不要拿他的时间验证你自己的 bug。他卡住的地方，就是你上一步没做对的地方。」</div>
+        <p class="stu">学生活动：记三样：自核过几条、新人卡在哪、复测后还在不在。</p>
+      </div>
+
+      <div class="phase">
+        <h3>收束：现实这一头接上了<span class="time">4 分钟</span></h3>
+        <p>游戏里点一下得分加一，真店里录一单库存减一——学生做过两遍才发现这是同一件事。</p>
+        <div class="say"><b>教师话术：</b>「你在第一章做的东西已经能卖了。下一课把它拿出去，找真人来玩。」</div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="card">
+    <h2><span class="idx">5</span>学生验收清单</h2>
+    <div class="chk">
+      <div class="t">任务结束时，每个学生应当：</div>
+      <ul>
+        <li>有一个门店看板链接，第一屏只有三个关键数和一个预警，趋势与明细往下滚</li>
+        <li>能指出看板上的指标在游戏里叫什么（至少 3 个）</li>
+        <li>有一个能记订单、扣库存、报缺货的后台，刷新后数据还在</li>
+        <li>自己一单一单录了至少 20 笔，营业额与手算一致，库存确实被扣过、预警触发过一次</li>
+        <li>能说出「这一版不做」的有哪几件，各为什么不做</li>
+        <li>有一个真人上手用过一次（录三单或看一眼板），你记下了他的一句原话</li>
+      </ul>
+    </div>
+    <div class="warn"><b>常见问题预判：</b><br>
+    · 「看板跟我的游戏没关系了」——带学生逐行对照映射表，确认指标同源。<br>
+    · 「AI 没去掉玩法」——补一句「把游戏玩法去掉，只留数据看板」。<br>
+    · 「库存不跟着扣」——补一句「订单提交后，扣掉对应原料，并把余量显示出来」。<br>
+    · 「数据是假的，能不能换成真的」——这一课先用示例数据与自录数据；接真店数据要老板配合，是往后的自选路径。<br>
+    · 「20 单录不完」——课内录 10 单，剩下课外补；不许拿示例数据糊过去，录的手感是这一课的目的。<br>
+    · 「想做成完整 ERP」——把多做的几件写进「这一版不做」，当堂念一遍，念完锁死。</div>
+  </div>
+
+  <div class="foot">教师备课用 · 配合学生讲义 realworld/lesson-3.html · 第一章 课时 3（现实段，两段可分开上）</div>
+
+</div>
+</body>
+</html>

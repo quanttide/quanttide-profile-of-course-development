@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#0f1622">
+<title>第四章 4.2 教案 · 递出去：把仓库送到陌生人面前</title>
+<style>
+  :root{
+    --night:#0f1622; --night2:#263b5e; --blue:#3f6fb0; --blue-l:#7fc0ff;
+    --gold:#f2b84b; --cream:#eef3f9; --ink:#1e2b3d; --sub:#62748c; --green:#3a9d6e;
+    --red:#d9534f;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  body{
+    min-height:100vh;min-height:100dvh;
+    background:linear-gradient(170deg,var(--night) 0%,#182842 55%,#37527d 100%);
+    background-attachment:fixed;
+    font-family:"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",-apple-system,BlinkMacSystemFont,sans-serif;
+    color:var(--ink);padding:22px 14px 44px;
+  }
+  .wrap{max-width:760px;margin:0 auto}
+
+  .hero{text-align:center;color:var(--cream);padding:12px 6px 22px}
+  .kicker{display:inline-block;font-size:12px;letter-spacing:.2em;color:var(--gold);
+    border:1px solid rgba(242,184,75,.5);border-radius:999px;padding:5px 14px;margin-bottom:14px}
+  .hero h1{font-size:28px;line-height:1.35;margin:0 0 8px;font-weight:800}
+  .hero .sub{font-size:14px;color:rgba(238,243,249,.8);margin:0 0 6px}
+
+  .card{background:var(--cream);border-radius:18px;padding:20px 22px;
+    box-shadow:0 18px 44px rgba(0,0,0,.32);margin-bottom:14px}
+  .card h2{font-size:19px;margin:0 0 14px;font-weight:800;display:flex;align-items:center;gap:9px}
+  .card h2 .idx{display:inline-flex;align-items:center;justify-content:center;
+    flex:0 0 26px;height:26px;border-radius:8px;background:var(--blue);color:#fff;font-size:14px}
+  .card h3{font-size:15px;margin:18px 0 8px;color:var(--blue);font-weight:800}
+
+  .thesis{background:linear-gradient(135deg,#fff8e6,#fdecc4);
+    border:1px solid rgba(242,184,75,.5);border-left:5px solid var(--gold);
+    border-radius:14px;padding:16px 18px}
+  .thesis .big{font-size:21px;font-weight:800;color:#6b4b12;line-height:1.5;margin-bottom:10px}
+  .thesis .big em{color:#c8861a;font-style:normal}
+  .thesis p{font-size:14px;color:#7a5a24;line-height:1.75;margin:6px 0 0}
+
+  table{width:100%;border-collapse:collapse;font-size:13.5px;margin-top:4px}
+  th,td{border:1px solid #dfe6f0;padding:9px 11px;text-align:left;line-height:1.6;vertical-align:top}
+  thead th{background:#eaf1fa;color:#33547f;font-weight:800;font-size:12.5px}
+  tbody td:first-child{font-weight:800;color:#41536b;background:#f7f9fc;width:112px}
+  tbody td:nth-child(2){color:#7d8b9e}
+  tbody td:nth-child(3){color:#1e2b3d;font-weight:700;background:#f6fafe}
+  table.plain tbody td:first-child{width:auto;color:#41536b}
+  table.plain tbody td:nth-child(2){color:#4a5b70;font-weight:400}
+  table.plain tbody td:nth-child(3){color:#4a5b70;font-weight:400;background:#fff}
+
+  .flow{counter-reset:t}
+  .phase{position:relative;padding:0 0 18px 42px;border-left:2px solid #d5e0ee;margin-left:13px}
+  .phase:last-child{border-left-color:transparent;padding-bottom:0}
+  .phase::before{content:counter(t);counter-increment:t;
+    position:absolute;left:-14px;top:-2px;width:26px;height:26px;border-radius:50%;
+    background:var(--blue);color:#fff;font-size:13px;font-weight:800;
+    display:flex;align-items:center;justify-content:center}
+  .phase h3{margin:0 0 4px;font-size:15.5px;color:var(--ink)}
+  .phase .time{font-size:12px;color:var(--gold);font-weight:800;margin-left:8px}
+  .phase p{font-size:13.5px;line-height:1.7;margin:5px 0;color:#4a5b70}
+  .phase .say{background:#f4f8fd;border-left:3px solid var(--blue-l);border-radius:0 8px 8px 0;
+    padding:9px 12px;font-size:13px;color:#33547f;line-height:1.7;margin:8px 0}
+  .phase .say b{color:var(--blue)}
+  .phase .stu{font-size:12.5px;color:var(--green);font-weight:700}
+
+  ul.pts{margin:6px 0 0;padding-left:20px}
+  ul.pts li{font-size:13.5px;line-height:1.85;color:#4a5b70;margin-bottom:3px}
+  ul.pts li b{color:var(--ink)}
+
+  .chk{background:#eaf7f0;border:1px solid #bfe3ce;border-radius:12px;padding:13px 15px}
+  .chk .t{font-size:13px;font-weight:800;color:#2a7a55;margin-bottom:7px}
+  .chk ul{margin:0;padding-left:19px}
+  .chk li{font-size:13.5px;line-height:1.8;color:#33624c}
+
+  .warn{background:#fdf0ee;border:1px solid #f0c4bd;border-left:4px solid var(--red);
+    border-radius:10px;padding:12px 14px;font-size:13px;color:#8a4239;line-height:1.75;margin-top:10px}
+  .warn b{color:#b03a2e}
+
+  .quote{background:var(--night);border-radius:12px;padding:16px 18px;color:#cfe8ff;
+    font-size:14px;line-height:1.8;text-align:center;margin-top:4px}
+  .quote b{color:var(--gold)}
+
+  .compare{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap}
+  .compare .side{flex:1 1 220px;border-radius:12px;padding:13px 14px;font-size:13.5px;line-height:1.7}
+  .compare .l{background:#eef2f8;border:1px solid #d8e2ef}
+  .compare .r{background:#e8f2fc;border:1px solid #bcd7f2}
+  .compare .side b{display:block;font-size:14px;margin-bottom:6px}
+  .compare .l b{color:#7a8aa0}
+  .compare .r b{color:var(--blue)}
+  .compare .tag{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.08em;
+    color:var(--sub);background:#fff;border:1px solid #d8e2ef;border-radius:999px;
+    padding:1px 8px;margin-bottom:6px}
+
+  .foot{text-align:center;color:rgba(238,243,249,.72);font-size:12.5px;margin-top:22px;line-height:1.6}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<div class="hero">
+    <span class="kicker">氛围编程课 · 教师教案 · 第四章 · 为陌生人做</span>
+    <h1>4.2 找人 · 一对一，问一件小事</h1>
+    <p class="sub">核心：陌生人不是「找到」的，是一个一个攒出来的；群发没人理，一对一才有人回</p>
+    <p class="sub">这一课的产出不是反馈，是三个真的打开过你东西的陌生人</p>
+  </div>
+
+  <div class="card">
+    <h2><span class="idx">1</span>本课之本</h2>
+    <div class="thesis">
+      <div class="big">陌生人愿意给你的时间，大约<em>三十秒</em>。<br>你要把这三十秒花在<em>一件小事</em>上。</div>
+      <p>上一课仓库能跑了，但没有人知道它存在。学生最常做的动作是在群里发一条「我做了个东西，大家玩玩」，然后一天没人回，就认定「找不到陌生人」。</p>
+      <p>问题不在没人，在问法：群发是对着所有人说的，谁都不觉得自己被指到；私信是对着一个人说的，他不好意思完全不回。这一课就练这个动作——一次只找一个人，只问一件小事。</p>
+    </div>    <div class="compare">
+      <div class="side l"><span class="tag">群发</span><b>谁都没被指到</b>
+        「我做了一个连连看，大家帮忙玩玩」<br>发三个群，零回复<br>结论：找不到人
+      </div>
+      <div class="side r"><span class="tag">一对一</span><b>他知道在问他</b>
+        「你好，看到你在那个群里聊连连看。我做了一个，能帮我看一眼第一屏吗——上面那句话你读得懂这是干什么的吗？有问题我改。」<br>十个人里回三四个
+      </div>
+    </div>
+    <div class="warn"><b>这一课的陌生人标准比 3.4 严。</b>3.4 用过的口子——别班同学、玩过的朋友、朋友的朋友——在第四章不算数。第四章要的是<b>跟你不认识、也不通过任何熟人介绍</b>的人。唯一例外是「朋友的朋友」：如果你是通过 A 认识 B，而 A 不在你们这段对话里，B 可以算，但要在证据里写清怎么认识的。</div>
+  </div>
+
+  <div class="card">
+    <h2><span class="idx">2</span>三类人去哪找，各问什么</h2>
+    <table class="plain">
+      <thead><tr><th>哪类人</th><th>在哪找</th><th>这一句问什么</th></tr></thead>
+      <tbody>
+        <tr><td>不认识但同圈的人</td><td>你本来就在的群、贴吧、论坛、兴趣社区</td><td>「第一屏那句话你读得懂这是干什么的吗」</td></tr>
+        <tr><td>同类项目的人</td><td>GitHub 上做类似东西的作者、他们仓库的 issue 区</td><td>「你那边是怎么处理 X 的？我这版卡在这儿」——先给价值再问</td></tr>
+        <tr><td>半生不熟的人</td><td>朋友的朋友、同学的朋友、你关注但没说过话的人</td><td>「能借三十秒吗，只看第一屏」</td></tr>
+        </tbody>
+    </table>
+  </div>
+
+  <div class="card">
+    <h2><span class="idx">3</span>教学目标</h2>
+    <ul class="pts">
+      <li><b>知识目标</b>：理解群发与一对一的差别；知道陌生人的注意力只有三十秒。</li>
+      <li><b>技能目标</b>：能写出一条三十秒内能读完的私信；能把问题收到「一个屏幕、一个动作」；能建一张接触表记录谁回了、谁打开了。</li>
+      <li><b>认知目标</b>：发现「找到人」是个可以计数的工作量，不是运气。</li>
+      <li><b>情感目标</b>：扛得住被拒和没人理，隔三天再问一次而不是放弃。</li>
+    </ul>
+    <h3>教学重点与难点</h3>
+    <ul class="pts">
+      <li><b>重点</b>：一对一发出去，而且问题是小的、具体的、三十秒能答的。</li>
+      <li><b>难点一 · 只肯发群里</b>：给硬规定——每人至少 6 条一对一私信，群发不算数；私信有脚本可抄。</li>
+      <li><b>难点二 · 问得太大</b>：「帮我看看整体怎么样」没人愿意答；逼到「只看第一屏那句话」这种量级。</li>
+      <li><b>难点三 · 被拒就停</b>：教三件事——换人、换问法、隔三天再问一次；被拒一次不是结论。</li>
+      <li><b>难点四 · 拿熟人凑数</b>：同班同学、家人、老师一律不算；被认定凑数这一课不过。</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2><span class="idx">4</span>教学流程</h2>
+    <div class="flow">
+
+      <div class="phase">
+        <h3>开场：看一条没人理的群发<span class="time"></span></h3>
+        <p>把学生上节课真发出去的群里那条投出来，一起数：几个字、问了什么、几个人回。</p>
+        <div class="say"><b>教师话术：</b>「三个群、零回复。不是没有人，是你没指到任何一个人。今天要做的，是把这句话改成对着一个人说的。」</div>
+        <p class="stu">学生活动：数自己那条的回复数，说出为什么没人回。</p>
+      </div>
+
+      <div class="phase">
+        <h3>写一条三十秒私信<span class="time"></span></h3>
+        <p>三句话就够：我是谁（一行）／能借三十秒吗／只看一件小事。不许贴长介绍、不许发文件、不许先说「我做了一个项目」。</p>
+        <div class="say"><b>私信模板：</b>「你好，我在做一个 X（一行）。能借你三十秒吗？打开这个链接，只告诉我一件事：第一屏那句话你读得懂这是干什么的吗？有问题我改，回你消息。链接：……」</div>
+        <p class="stu">学生活动：写出自己的版本，同桌按「三十秒读得完吗」判一次。</p>
+      </div>
+
+      <div class="phase">
+        <h3>发出至少 6 条一对一（本课主体）<span class="time"></span></h3>
+        <p>每个渠道挑具体的人，逐个发。不许群发、不许复制同一句给同一个人两次以上（平台会限）、不许一次发十个同一群里的人。课内就开始发，课外补完。</p>
+        <div class="say"><b>教师话术：</b>「挑人比挑话重要：挑那些真的在这件事里出现过的名字，不要挑列表里的前六个。」</div>
+        <p class="stu">学生活动：发出 ≥6 条一对一，存截图。</p>
+      </div>
+
+      <div class="phase">
+        <h3>建接触表，只算真接触<span class="time"></span></h3>
+        <p>每发一条记一行：谁、什么渠道、发了什么、他回没回、他打开没打开。回「好」但没打开的，不算接触。</p>
+        <div class="say"><b>接触表五列：</b>对方／渠道／发送时间／他回的原话／是否打开（怎么看出来的：他说了第一屏的内容、或他自己提了个问题）。</div>
+        <p class="stu">学生活动：填表，把「回了但没打开」与「打开了」分开算。</p>
+      </div>
+
+      <div class="phase">
+        <h3>筛出愿意继续的人（本轮反馈）<span class="time"></span></h3>
+        <p>接触表里能进下一步的是「打开过并说了具体话」的人。至少留住 1 个愿意再看一版的——下节课的反馈从他这儿来。</p>
+        <div class="say"><b>教师话术：</b>「三个陌生人打开过，一个愿意再看一版，就够了。这就是这一课的全部成绩。」</div>
+        <p class="stu">学生活动：标出可继续的人，约一句「改完我再叫你」。</p>
+      </div>
+
+      <div class="phase">
+        <h3>本课验证（三步走）<span class="time">8 分钟</span></h3>
+        <p>① 自核：照本课验收条目逐条判，每条配一个证据（截图、录屏或一句话）；② 换人：把接触表给没参与的同学看，让他判哪些算「真打开」、哪些只是客气，你只观察不开口；③ 只改卡点再复测：改完拿同一个人再测一次，只看他卡的地方还在不在。</p>
+        <div class="say"><b>教师话术：</b>「你自己会觉得回了消息就算接触。让别人判一次，你的数才靠得住。」</div>
+        <p class="stu">学生活动：记三样：自核过了几条、他卡在哪、复测后还在不在。</p>
+      </div>
+
+      <div class="phase">
+        <h3>收束：这件事是可以计数的<span class="time"></span></h3>
+        <p>把全班数字写在黑板上：发了多少条、多少回、多少打开、多少愿意继续。让学生看见转化率，而不是记住「我找不到人」这句话。</p>
+        <div class="say"><b>教师话术：</b>「十个人里有三个回，就是常态。你要找的不是运气，是下一批十个人。」</div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="card">
+    <h2><span class="idx">5</span>学生验收清单</h2>
+    <div class="chk">
+      <div class="t">任务结束时，每个学生应当：</div>
+      <ul>
+        <li>发出至少 6 条一对一私信（群发不算），有截图</li>
+        <li>有一张接触表：对方、渠道、发送时间、他回的原话、是否打开</li>
+        <li>至少 3 个陌生人真的打开了你的东西——证据是他能说出第一屏的内容，或他问了一个只有打开过才问得出的问题</li>
+        <li>至少 1 个人愿意继续（答应再看一版或已经提了问题）</li>
+        <li>能用自己的两次数据说出群发与一对一的差别（发了多少、回了多少）</li>
+        <li>能说清自己被拒或没人理之后做了什么（换人／换问法／隔三天再问），而不是发完就算了</li>
+        <li>本课验证三步走完：自核逐条有证据、换一个人上手过、只改卡点并复测（记下三样）</li>
+      </ul>
+    </div>
+    <div class="warn"><b>常见问题预判：</b><br>
+    · 「我没有人可以发」——你本来就在的群、贴吧、论坛、GitHub 上同类项目的人，都是具体的人；先挑名字，再挑话。<br>
+    · 「发了没人回」——回看你的第一句：是不是「我做了一个项目」开头。改成「能借三十秒吗」再试。<br>
+    · 「他说好，然后没打开」——这条不算接触，记「回了未打开」；补一句「要不要现在三十秒看一下，我等你」。<br>
+    · 「平台说我发太多」——一天别超过十来条，隔开时间；同一个人不要连发。<br>
+    · 「同学说他可以帮我看」——这一课不算；到 4.4 验收时同学一律打回。<br>
+    · 「被拒了很难受」——记下来，换人再发；这一课的成绩是计数，不是面子。</div>
+  </div>
+
+  <div class="foot">教师备课用 · 配合学生讲义 stranger/lesson-2.html · 第四章 4.2</div>
+
+</div>
+</body>
+</html>

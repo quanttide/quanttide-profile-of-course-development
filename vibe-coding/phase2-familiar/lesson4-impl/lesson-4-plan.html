@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#0f1622">
+<title>第二章 2.4 教案 · 实现（impl）：一条一条做，跑偏就记一笔</title>
+<style>
+  :root{
+    --night:#0f1622; --night2:#263b5e; --blue:#3f6fb0; --blue-l:#7fc0ff;
+    --gold:#f2b84b; --cream:#eef3f9; --ink:#1e2b3d; --sub:#62748c; --green:#3a9d6e;
+    --red:#d9534f;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  body{
+    min-height:100vh;min-height:100dvh;
+    background:linear-gradient(170deg,var(--night) 0%,#182842 55%,#37527d 100%);
+    background-attachment:fixed;
+    font-family:"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",-apple-system,BlinkMacSystemFont,sans-serif;
+    color:var(--ink);padding:22px 14px 44px;
+  }
+  .wrap{max-width:760px;margin:0 auto}
+
+  .hero{text-align:center;color:var(--cream);padding:12px 6px 22px}
+  .kicker{display:inline-block;font-size:12px;letter-spacing:.2em;color:var(--gold);
+    border:1px solid rgba(242,184,75,.5);border-radius:999px;padding:5px 14px;margin-bottom:14px}
+  .hero h1{font-size:28px;line-height:1.35;margin:0 0 8px;font-weight:800}
+  .hero .sub{font-size:14px;color:rgba(238,243,249,.8);margin:0 0 6px}
+
+  .card{background:var(--cream);border-radius:18px;padding:20px 22px;
+    box-shadow:0 18px 44px rgba(0,0,0,.32);margin-bottom:14px}
+  .card h2{font-size:19px;margin:0 0 14px;font-weight:800;display:flex;align-items:center;gap:9px}
+  .card h2 .idx{display:inline-flex;align-items:center;justify-content:center;
+    flex:0 0 26px;height:26px;border-radius:8px;background:var(--blue);color:#fff;font-size:14px}
+  .card h3{font-size:15px;margin:18px 0 8px;color:var(--blue);font-weight:800}
+
+  .thesis{background:linear-gradient(135deg,#fff8e6,#fdecc4);
+    border:1px solid rgba(242,184,75,.5);border-left:5px solid var(--gold);
+    border-radius:14px;padding:16px 18px}
+  .thesis .big{font-size:21px;font-weight:800;color:#6b4b12;line-height:1.5;margin-bottom:10px}
+  .thesis .big em{color:#c8861a;font-style:normal}
+  .thesis p{font-size:14px;color:#7a5a24;line-height:1.75;margin:6px 0 0}
+
+  table{width:100%;border-collapse:collapse;font-size:13.5px;margin-top:4px}
+  th,td{border:1px solid #dfe6f0;padding:9px 11px;text-align:left;line-height:1.6;vertical-align:top}
+  thead th{background:#eaf1fa;color:#33547f;font-weight:800;font-size:12.5px}
+  tbody td:first-child{font-weight:800;color:#41536b;background:#f7f9fc;width:112px}
+  tbody td:nth-child(2){color:#7d8b9e}
+  tbody td:nth-child(3){color:#1e2b3d;font-weight:700;background:#f6fafe}
+  table.plain tbody td:first-child{width:auto;color:#41536b}
+  table.plain tbody td:nth-child(2){color:#4a5b70;font-weight:400}
+  table.plain tbody td:nth-child(3){color:#4a5b70;font-weight:400;background:#fff}
+
+  .flow{counter-reset:t}
+  .phase{position:relative;padding:0 0 18px 42px;border-left:2px solid #d5e0ee;margin-left:13px}
+  .phase:last-child{border-left-color:transparent;padding-bottom:0}
+  .phase::before{content:counter(t);counter-increment:t;
+    position:absolute;left:-14px;top:-2px;width:26px;height:26px;border-radius:50%;
+    background:var(--blue);color:#fff;font-size:13px;font-weight:800;
+    display:flex;align-items:center;justify-content:center}
+  .phase h3{margin:0 0 4px;font-size:15.5px;color:var(--ink)}
+  .phase .time{font-size:12px;color:var(--gold);font-weight:800;margin-left:8px}
+  .phase p{font-size:13.5px;line-height:1.7;margin:5px 0;color:#4a5b70}
+  .phase .say{background:#f4f8fd;border-left:3px solid var(--blue-l);border-radius:0 8px 8px 0;
+    padding:9px 12px;font-size:13px;color:#33547f;line-height:1.7;margin:8px 0}
+  .phase .say b{color:var(--blue)}
+  .phase .stu{font-size:12.5px;color:var(--green);font-weight:700}
+
+  ul.pts{margin:6px 0 0;padding-left:20px}
+  ul.pts li{font-size:13.5px;line-height:1.85;color:#4a5b70;margin-bottom:3px}
+  ul.pts li b{color:var(--ink)}
+
+  .chk{background:#eaf7f0;border:1px solid #bfe3ce;border-radius:12px;padding:13px 15px}
+  .chk .t{font-size:13px;font-weight:800;color:#2a7a55;margin-bottom:7px}
+  .chk ul{margin:0;padding-left:19px}
+  .chk li{font-size:13.5px;line-height:1.8;color:#33624c}
+
+  .warn{background:#fdf0ee;border:1px solid #f0c4bd;border-left:4px solid var(--red);
+    border-radius:10px;padding:12px 14px;font-size:13px;color:#8a4239;line-height:1.75;margin-top:10px}
+  .warn b{color:#b03a2e}
+
+  .quote{background:var(--night);border-radius:12px;padding:16px 18px;color:#cfe8ff;
+    font-size:14px;line-height:1.8;text-align:center;margin-top:4px}
+  .quote b{color:var(--gold)}
+
+  .compare{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap}
+  .compare .side{flex:1 1 220px;border-radius:12px;padding:13px 14px;font-size:13.5px;line-height:1.7}
+  .compare .l{background:#eef2f8;border:1px solid #d8e2ef}
+  .compare .r{background:#e8f2fc;border:1px solid #bcd7f2}
+  .compare .side b{display:block;font-size:14px;margin-bottom:6px}
+  .compare .l b{color:#7a8aa0}
+  .compare .r b{color:var(--blue)}
+  .compare .tag{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.08em;
+    color:var(--sub);background:#fff;border:1px solid #d8e2ef;border-radius:999px;
+    padding:1px 8px;margin-bottom:6px}
+
+  .foot{text-align:center;color:rgba(238,243,249,.72);font-size:12.5px;margin-top:22px;line-height:1.6}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<div class="hero">
+    <span class="kicker">氛围编程课 · 教师教案 · 第二章 · 为熟人做</span>
+    <h1>2.4 实现 · 照规格施工，别偷偷改需求</h1>
+    <p class="sub">核心：一条做完、验一条，跑偏了记下来改规格，不在代码里偷偷改主意</p>
+    <p class="sub">产出：能跑的东西 + 一份偏差登记</p>
+  </div>
+
+  <div class="card">
+    <h2><span class="idx">1</span>本课之本</h2>
+    <div class="thesis">
+      <div class="big">这一课最容易发生的不是做不出来，是<em>做出来的不是规格里写的</em>。</div>
+      <p>学生把整页规格丢给 AI，拿回来一个「都做了」的版本。看着像，一条条对全是走形的：字段多了、位置挪了、异常没处理。</p>
+      <p>所以这一课是一条一条做：一次只加一条，加完照着「怎么算做完」验一次，过不了就让 AI 修，不往下走。跑偏但当时懒得改的，记进偏差登记，课后回去改规格——改的是规格，不是悄悄改代码。</p>
+    </div>    <div class="compare">
+      <div class="side l"><span class="tag">一次性丢给 AI</span><b>看着都做了</b>
+        五条一起要，回来一个「已完成」<br>一条条对全走形<br>最后没法验
+      </div>
+      <div class="side r"><span class="tag">一条一条加</span><b>每条都验过</b>
+        一次只加一条，验过再下一条<br>走形立刻发现<br>偏差登记写得出来
+      </div>
+    </div>
+    <div class="warn"><b>AI 会自作主张。</b>常见三种：多给你没要的字段、把「怎么算做完」里没写的东西做了（好看但多余）、异常情况悄悄吞掉不报。每验出一条，就把规格那一格改硬一点，再让它做一次。</div>
+  </div>
+
+  <div class="card">
+    <h2><span class="idx">2</span>偏差登记怎么写（发现走偏就记一行）</h2>
+    <table class="plain">
+      <thead><tr><th>记什么</th><th>例子</th><th>课后怎么处理</th></tr></thead>
+      <tbody>
+        <tr><td>哪一条规格</td><td>规格 2「未吃的格子第一屏标红」</td><td>——</td></tr>
+        <tr><td>AI 做成了什么样</td><td>标红放在了详情页，第一屏看不见</td><td>把「第一屏」写进「出来什么」格</td></tr>
+        <tr><td>我当时怎么处理的</td><td>先用着，往下做了</td><td>在规格里补一句硬要求，重做这条</td></tr>
+        <tr><td>谁的责任</td><td>我写虚了（不是 AI 猜错）</td><td>这条要在本课验证的复测里确认</td></tr>
+        </tbody>
+    </table>
+  </div>
+
+  <div class="card">
+    <h2><span class="idx">3</span>教学目标</h2>
+    <ul class="pts">
+      <li><b>知识目标</b>：理解「一次只加一条」不是慢，是唯一能验的做法。</li>
+      <li><b>技能目标</b>：能用一句话让 AI 只改一处；能照判据自验；能把走偏写进偏差登记并回改规格。</li>
+      <li><b>认知目标</b>：看清走偏多半是自己规格写虚，不是 AI 笨。</li>
+      <li><b>情感目标</b>：忍住「一起做完再说」的冲动；把返工当正常工序。</li>
+    </ul>
+    <h3>教学重点与难点</h3>
+    <ul class="pts">
+      <li><b>重点</b>：一条一验。验不过不许往下走。</li>
+      <li><b>难点一 · 学生一次要全套</b>：硬性规定每条单独发指令，指令里带一句「只改这一处，其他不要动」。</li>
+      <li><b>难点二 · AI 顺手加了功能</b>：教一句叫停——「把刚才你自己加的 X 去掉，我没要」。这一句学生往往不敢说。</li>
+      <li><b>难点三 · 不敢改规格</b>：偏差登记里写明「我写虚了」，回 2.3 补一句；不许在代码里将就，将就的东西换一个人上手一定撞出来。</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2><span class="idx">4</span>教学流程</h2>
+    <div class="flow">
+
+      <div class="phase">
+        <h3>开场：先做最难看的那一条<span class="time">5 分钟</span></h3>
+        <p>让学生挑规格里最难、最不好看的那条先做——通常是空数据、异常、或者手机放不下。先做难看的，后面才顺。</p>
+        <div class="say"><b>教师话术：</b>「别从最好看的那条做起。先做你不想做的那条，它做完，剩下的都是体力活。」</div>
+        <p class="stu">学生活动：标出自己规格里最难的那一条，排第一。</p>
+      </div>
+
+      <div class="phase">
+        <h3>一条一条加（本课主体）<span class="time">22 分钟</span></h3>
+        <p>每条发送前先念一遍规格那一格，发送时带三句固定话术。做完立刻照判据验，验过打个勾再下一条。</p>
+        <div class="say"><b>固定话术：</b><code>只做这一条：……（粘贴这一格的规格）。怎么算做完：……。其他功能一律不要动、不要加。做完之前不要顺手改样式。</code></div>
+        <p class="stu">学生活动：每条：发指令 → 验收 → 过了打勾 / 没过让它只修这一处。</p>
+      </div>
+
+      <div class="phase">
+        <h3>记偏差登记<span class="time">8 分钟</span></h3>
+        <p>走偏但先放过的、以及自己写虚的，各记一行；能当场改规格的当场改。</p>
+        <div class="say"><b>教师话术：</b>「走了样还往下做，等于给自己埋雷。记一行，比忘掉强十倍。」</div>
+        <p class="stu">学生活动：登记至少两行，标出哪几行是自己的责任。</p>
+      </div>
+
+      <div class="phase">
+        <h3>需求人上手用（本轮反馈）<span class="time">15 分钟（课外可补）</span></h3>
+        <p>这是需求人第一次真的用它。规矩三条：你不许指路、不许解释、不许说「你点那里」；只记他说什么、在哪犹豫、在哪停住。</p>
+        <div class="say"><b>记三样：</b>他第一句话说啥；他在哪一步停超过五秒；他有没有用你以为他会用的那个功能。</div>
+        <p class="stu">学生活动：把手机关掉讲解模式，只观察，记原话。</p>
+      </div>
+
+      <div class="phase">
+        <h3>本课验证（三步走）<span class="time">8 分钟</span></h3>
+        <p>① 自核：照本课验收条目逐条判，每条配一个证据（截图、录屏或一句话）；② 换人：换一个没用过的人上手（这次不是需求人，他上一步碰过了），让他从零自己用，你只观察不开口；③ 只改卡点再复测：改完拿同一个人再测一次，只看他卡的地方还在不在。</p>
+        <div class="say"><b>教师话术：</b>「需求人已经被你教过一遍了。要让一个没被教过的人上手，才知道你讲清了没有。」</div>
+        <p class="stu">学生活动：记三样：自核过了几条、他卡在哪、复测后还在不在。</p>
+      </div>
+
+      <div class="phase">
+        <h3>收束：偏差登记就是下一课的地图<span class="time">5 分钟</span></h3>
+        <p>本课验证怎么验，看这份偏差登记：当时将就的地方，就是换个人上手会撞到的地方。</p>
+        <div class="say"><b>教师话术：</b>「你记下的每一行，都是本课验证的考点。」</div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="card">
+    <h2><span class="idx">5</span>学生验收清单</h2>
+    <div class="chk">
+      <div class="t">任务结束时，每个学生应当：</div>
+      <ul>
+        <li>有一个能跑的东西，五条规格逐条对得上（哪条没做完要写明）</li>
+        <li>每条都是单独一次指令做的，能说清「只改这一处」的指令长什么样</li>
+        <li>偏差登记至少两行，标出了哪些是自己的规格写虚</li>
+        <li>至少一条规格因为走偏被改硬并重做</li>
+        <li>需求人上手用过一次，你记了他第一句话、停住那一步、以及有没有用某个功能</li>
+        <li>能说出一条「AI 顺手加了我没要的东西，我把它叫停了」的具体例子</li>
+        <li>本课验证三步走完：自核逐条有证据、换一个人上手过、只改卡点并复测（记下三样）</li>
+      </ul>
+    </div>
+    <div class="warn"><b>常见问题预判：</b><br>
+    · 「一起做更快」——快的是做出一个像的东西，慢的是验；这一章要的是能验的东西。<br>
+    · 「AI 加的功能其实挺好，留着吧」——留着就要回 2.3 写进规格、写进判据；不写就删掉。<br>
+    · 「需求人不会用」——这是本课最有价值的发现。别急着教他，先记下来：这就是「没讲清」。<br>
+    · 「他不满意要重做」——先看是需求问题还是规格问题；是需求问题回 2.1，别在代码里改。<br>
+    · 「我时间不够」——砍到三条，写明哪两条这一版不做；不许留半成品还说自己做完了。</div>
+  </div>
+
+  <div class="foot">教师备课用 · 配合学生讲义 familiar/lesson-4.html · 第二章 2.4</div>
+
+</div>
+</body>
+</html>
