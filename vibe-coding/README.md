@@ -4,6 +4,8 @@
 
 阶段目录：`phase1-intro/`（第一章，含现实段那一课）、`phase2-familiar/`（第二章）、`phase3-team/`（第三章）、`phase4-stranger/`（第四章）。
 
+**第二章走的是四圈同一个东西**：同一位熟人、同一个软件走四遍，每圈四步（需求 → 意图 → 规格 → 实现）都走完，只把其中一个环节做精——2.1 需求、2.2 意图、2.3 规格、2.4 实现；每圈留一版（v1 到 v4），第四课把 v1 和 v4 摆在一起，精细是怎么长出来的一眼看得出来。别再按「一课只做一个环节、做完就不碰实现」的老口径读。
+
 **每一课末尾都有同一个「验证三步走」**：自核（照本课验收逐条判、每条配证据）→ 换人（把当时的半成品交给一个没参与的人，你只观察）→ 只改卡点再复测。目的是反复验证：单步看不出走样，停下来验一次才知道刚才那一步对不对。没有专门的验证课——验证落在每一课末尾，越往后换的人越远（2.1-2.3 可以是同一位需求人，2.4 必须换成没用过的人，第四章必须是真实陌生人）。
 
 ## 课时索引
@@ -14,10 +16,10 @@
 | 一 · 为自己 | [phase1-intro/lesson2-coffee-shop](phase1-intro/lesson2-coffee-shop/) | 换个壳：玩法不动，只换皮 | 没看过的人玩新旧两版，他说得出「这是同一个游戏」才算 |
 | 一 · 为自己 · 现实段 | [phase1-intro/lesson3-store-erp](phase1-intro/lesson3-store-erp/) | 看板与 ERP 一课：得分换成营业额 → 让一笔订单能扣掉库存、缺货会报警，自己录 20 单 | 一个没看过的人自己录三单、看一眼板 |
 | 一 · 为自己 | [phase1-intro/lesson4-brochure](phase1-intro/lesson4-brochure/) | 拿出去：找真人来玩，手段自选（宣传册只是其中一种） | 真人 ≥3 人玩了并记下原话，改一版复测 |
-| 二 · 为熟人 | [phase2-familiar/lesson1-needs](phase2-familiar/lesson1-needs/) | 2.1 需求：出一页需求文档（人／现在的做法／卡在哪／原话） | 念给需求人听；再请一个没参与的人读，他说得出「这个人缺什么」 |
-| 二 · 为熟人 | [phase2-familiar/lesson2-intent](phase2-familiar/lesson2-intent/) | 2.2 意图：这一版做什么、不做什么、凭什么 | 需求人＋一个没参与的人对「不做」那几件表态 |
-| 二 · 为熟人 | [phase2-familiar/lesson3-spec](phase2-familiar/lesson3-spec/) | 2.3 规格：一条条功能＋怎么算做完，补异常三问 | 没参与的人照规格说出屏幕该长什么样 |
-| 二 · 为熟人 | [phase2-familiar/lesson4-impl](phase2-familiar/lesson4-impl/) | 2.4 实现（impl）：一条一条加、一条一验，记偏差登记 | 换一个**没用过**的人上手（不是需求人，他前几轮已碰过） |
+| 二 · 为熟人 | [phase2-familiar/lesson1-needs](phase2-familiar/lesson1-needs/) | 2.1 第一圈 · 需求做精：一页需求文档（人／现在的做法／卡在哪／原话）＋ 顺手把其余三步糙着走完，出 v1（意图一句、规格三条、一次性实现） | 念给需求人听；再请一个没参与的人读，他说得出「这个人缺什么」 |
+| 二 · 为熟人 | [phase2-familiar/lesson2-intent](phase2-familiar/lesson2-intent/) | 2.2 第二圈 · 意图做精：五格意图文档（做三件、不做三件、凭什么）＋ 出 v2，与 v1 对照差在取舍 | 需求人＋一个没参与的人对「不做」那几件表态 |
+| 二 · 为熟人 | [phase2-familiar/lesson3-spec](phase2-familiar/lesson3-spec/) | 2.3 第三圈 · 规格做精：≤5 条、每条六格 + 异常三问 ＋ 出 v3，与 v2 对照差在每条都说清 | 没参与的人只读规格（不看东西）说出屏幕该长什么样 |
+| 二 · 为熟人 | [phase2-familiar/lesson4-impl](phase2-familiar/lesson4-impl/) | 2.4 第四圈 · 实现做精：一条一条加、一条一验、记偏差登记 ＋ 出 v4，与 v1 摆在一起看四圈怎么变精细 | 换一个**没用过**的人上手（不是需求人，他前几轮已碰过） |
 | 三 · 为团队 | [phase3-team/lesson1-issue](phase3-team/lesson1-issue/) | 3.1 挑错：把抱怨写成四段式 issue（在哪／出了什么／该是什么／怎么复现） | 同桌只读 issue 照第④段复现得出来 |
 | 三 · 为团队 | [phase3-team/lesson2-pr](phase3-team/lesson2-pr/) | 3.2 认领别人 issue，fork 里改一处，提只做一件事的 PR | 没参与这条 issue 的同学能判断「只做了一件事」 |
 | 三 · 为团队 | [phase3-team/lesson3-review](phase3-team/lesson3-review/) | 3.3 评审三问 → 合并 → 关 issue → 给贡献者留一句话 | 被评的作者改完，同一位评审再看一次 |
@@ -32,3 +34,5 @@
 根下 `index.html` 是课程体系关系图（vibe-coding 作为根，往外接游戏与企业产品两条自选路径），与课时内容无关。课件 `lesson-N-plan.html` 是历史命名，全课统一沿用，按 `data/profile/README.md` 的规矩暂不迁移。课时 1 的两条视频（上站的 `assets/guide.mp4` 与留档的 `demo.mp4`）及其来源与重做方式，见 `phase1-intro/lesson1-hello-world/video/README.md`。
 
 口径按 2026-12-13 日志定型，另有三处已改，都别照旧读：门店看板与真实门店 ERP 合成第一章第 3 课，排在「拿出去」之前，目录已迁入 `phase1-intro/lesson3-store-erp/`（原 `phase2-realworld/` 已撤）；第一章原「自己设计」那一课已去掉，第一章现在是照着做 → 换壳 → 换到真店 → 拿出去；每一课都内置验证三步，不单设验证课，越往后换的验证人越远。
+
+第二章同日又改了一次口径，同样别照旧读：从「四层各占一课」改成「同一个东西走四圈、每圈只做精一环」。四课的四步都走完，粗糙度按圈递减（2.1 只精需求，其余三步糙着走；2.2 只精意图；2.3 只精规格；2.4 只精实现），每圈留一版 v1-v4。按「2.1 只做需求、后面才碰实现」的老读法，会把这一章读成四份互不相干的文档。

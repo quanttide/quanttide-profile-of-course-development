@@ -43,7 +43,7 @@
 | [communication-management/](communication-management/) | 沟通管理 | 课时1：飞书协作 |
 | [data-engineering/](data-engineering/) | 数据工程 | 仅 `index.md` 需求与规划，未成课时 |
 | [english-language/](english-language/) | 英语 | 仅 `index.md` 规划（句法分析为主），未成课时 |
-| [vibe-coding/](vibe-coding/) | 氛围编程 | 四章 16 课全部成教案（三件套齐全，每课内置验证三步）：第一章四课含现实段一课（看板+ERP 合并）；第二章四课（2.1 需求 → 2.2 意图 → 2.3 规格 → 2.4 impl），一课一轮真反馈；第三章四课 GitHub 协作（连连看，含外部反馈进团队流程）；第四章四课：开仓库 → 找人 → 接反馈 → 陌生人闭环，最后一环必须有真实陌生人 |
+| [vibe-coding/](vibe-coding/) | 氛围编程 | 四章 16 课全部成教案（三件套齐全，每课内置验证三步）：第一章四课含现实段一课（看板+ERP 合并）；第二章四课是同一个项目的四圈——每圈四步都走完、只做精一环（需求 → 意图 → 规格 → 实现），留 v1-v4 四版对照，一课一轮真反馈；第三章四课 GitHub 协作（连连看，含外部反馈进团队流程）；第四章四课：开仓库 → 找人 → 接反馈 → 陌生人闭环，最后一环必须有真实陌生人 |
 | [vibe-working/](vibe-working/) | 氛围办公（通识段） | Phase1 五课成课时（只用公开数据，总裁视角只答挣钱） |
 | [vibe-creating/](vibe-creating/) | 氛围创作 | 课时 1-3 与 2.1-2.3 成课时 |
 | [vibe-writing/](vibe-writing/) | 氛围写作（通识段） | Phase1 五课成课时，规划见 `vibe-writing/index.md` |

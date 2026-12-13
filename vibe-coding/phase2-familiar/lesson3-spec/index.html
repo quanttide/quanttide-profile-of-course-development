@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#ffffff">
-<title>第二章 2.3 · 规格：一条条写清，怎么算做完</title>
+<title>第二章 2.3 · 第三圈：规格做精，一条条写成能施工的样子</title>
 <style>
   :root{--ink:#1e2b3d;--sub:#5a6b80;--line:#dfe6f0;--bg:#f5f8fc;--accent:#3f6fb0;--gold:#b8860b;--red:#b03a2e;--green:#2a7a55}
   *{box-sizing:border-box}
@@ -24,6 +24,9 @@
     width:23px;height:23px;border-radius:7px;background:var(--accent);color:#fff;font-size:12.5px;font-weight:800}
   .step h3{font-size:15px;margin:0;font-weight:800;line-height:1.4}
   .step p{margin:6px 0 0;font-size:13.8px;color:#3d4d61}
+  .fail{margin-top:9px;background:#fdf1ef;border-left:3px solid var(--red);border-radius:0 8px 8px 0;
+    padding:8px 11px;font-size:13px;color:#8a4239}
+  .fail b{color:var(--red)}
   .prompt{margin-top:10px;background:#132033;border-radius:10px;padding:11px 13px;position:relative}
   .prompt .t{font-size:11.5px;letter-spacing:.1em;color:#7fc0ff;margin-bottom:6px}
   .prompt code{display:block;color:#e8f2ff;font-size:13px;line-height:1.7;white-space:pre-wrap;word-break:break-word;
@@ -42,40 +45,61 @@
 <div class="wrap">
   <header>
     <span class="kicker">第二章 2.3</span>
-    <h1>规格：一条条写清，怎么算做完</h1>
-    <p class="lead">学生最爱在这一步把需求整段丢给 AI 说「你帮我写个规格」。</p>
+    <h1>第三圈：规格做精，一条条写成能施工的样子</h1>
+    <p class="lead">这一圈还是同一个熟人、同一个东西。</p>
   </header>
 
-  <h2>照着做：5 步</h2>
+  <h2>照着做：8 步</h2>
     <div class="step">
-        <div class="hd"><span class="no">1</span><h3>把意图摊开，一条对一条</h3></div>
-        <p>2.2 定的三件，一件写一条规格；多出来的条数一律不写。</p>
+        <div class="hd"><span class="no">1</span><h3>开场：这一圈只拧规格</h3></div>
+        <p>把 v2 打开，指出它现在最丑的地方通常是「说得太粗、验不了」——这就是这一圈要拧的地方。需求与意图这一圈都不动，只按上一圈的反馈改意图的一行。</p>
+        <div class="fail"><b>卡住了怎么办：</b>觉得 v2 挺好没什么可改——拿一条规格问同桌「照这句做，屏幕长什么样」。</div>
     </div>
     <div class="step">
-        <div class="hd"><span class="no">2</span><h3>逐条填六个格子</h3></div>
+        <div class="hd"><span class="no">2</span><h3>本圈怎么走：四步各自做到什么程度</h3></div>
+        <p>这一圈的尺子：需求：不动——一个字不改；发现需求错了才回去补一句，并留日期；意图：不动——沿用上一圈的三件，最多按反馈改一行；规格：做精——≤5 条，每条六格齐全、补异常三问、判据能指着验；实现：一次丢给 AI——把写细的规格整体发过去出 v3，不逐条验收（下一圈的活）。</p>
+        <div class="fail"><b>卡住了怎么办：</b>边写规格边改需求——把需求文档收起来，这一圈不许动。</div>
+    </div>
+    <div class="step">
+        <div class="hd"><span class="no">3</span><h3>把意图摊开，一条对一条</h3></div>
+        <p>意图里的三件，一件写一条规格；多出来的条数一律不写。</p>
+        <div class="fail"><b>卡住了怎么办：</b>起出七八条——压回五条以内，多的回意图删一件。</div>
+    </div>
+    <div class="step">
+        <div class="hd"><span class="no">4</span><h3>逐条填六个格子</h3></div>
         <p>一条一条填，填完一条给同桌看。同桌只做一件事：照你这条规格，说出屏幕该长什么样。他说不出就是你写漏了。</p>
+        <div class="fail"><b>卡住了怎么办：</b>「出来什么」写成了「显示结果」——补上位置：第一屏、第几行。</div>
         <div class="prompt"><div class="t">发给 AI 的原话</div><button data-copy>复制</button><code>这是我写的一条规格：……。不要帮我重写。只列出我漏掉的边界情况，最多五条，每条一句话。</code></div>
     </div>
     <div class="step">
-        <div class="hd"><span class="no">3</span><h3>补异常三问</h3></div>
+        <div class="hd"><span class="no">5</span><h3>补异常三问</h3></div>
         <p>每条规格强制补三问的答案，写进「不做什么」或「出来什么」格里。第一次打开什么都没有时，屏幕上是什么？；填错、点错、想改主意时怎么办？；手机上一屏放不下时，先给谁让位？。</p>
+        <div class="fail"><b>卡住了怎么办：</b>三问只答一问、剩下答不上——答不出的那条先划掉，比糊过去强。</div>
     </div>
     <div class="step">
-        <div class="hd"><span class="no">4</span><h3>本课验证（三步走）</h3></div>
+        <div class="hd"><span class="no">6</span><h3>实现走过去，出 v3</h3></div>
+        <p>把整页规格一次发给 AI，做出一版——这一圈不逐条验收，只要求跑得起来、五条都在。存成 v3，和 v1、v2 并排。</p>
+        <div class="fail"><b>卡住了怎么办：</b>AI 又加了规格外的功能——这一圈不逐条查，记下来留给下一圈。</div>
+        <div class="prompt"><div class="t">发给 AI 的原话</div><button data-copy>复制</button><code>照这份规格做出来，五条都要有：……（粘贴整页规格）。每条按「怎么算做完」那一格的标准做，异常三问里写的分支也要做。不要加规格外的功能。</code></div>
+    </div>
+    <div class="step">
+        <div class="hd"><span class="no">7</span><h3>本课验证（三步走）</h3></div>
         <p>① 自核：照本课验收条目逐条判，每条配一个证据（截图、录屏或一句话）；② 换人：一个没参与的人照你的规格说出屏幕该长什么样，再拿给需求人念一遍，你只观察不开口；③ 只改卡点再复测：改完拿同一个人再测一次，只看他卡的地方还在不在。</p>
+        <div class="fail"><b>卡住了怎么办：</b>同桌复述得跟你心里一样，其实他看过你的 v3——让他只读规格、不看东西。</div>
     </div>
     <div class="step">
-        <div class="hd"><span class="no">5</span><h3>念给需求人听（本轮反馈）</h3></div>
+        <div class="hd"><span class="no">8</span><h3>念给需求人听（本轮反馈）</h3></div>
         <p>需求人不读文档，所以念。念完不许问他「听懂了吗」，要问下面这一句。</p>
+        <div class="fail"><b>卡住了怎么办：</b>他皱眉却说「没事」——记下皱眉那一处，改完再确认一次。</div>
     </div>
 
   <h2>做完对一遍</h2>
   <div class="chk">
-    <div class="t">验收标准（7 条）</div>
-    <ol class="check"><li>一页规格书，条数 ≤5，与意图文档的三件对得上</li><li>每条都答满六个格子，「怎么算做完」能指着验</li><li>每条都补了异常三问（空数据、改主意、手机放不下）</li><li>全文没有「智能」「自动」「优化」这类词</li><li>同桌照每条规格复述过屏幕长什么样，复述不出已改</li><li>需求人听过你念的版本，你记下了他皱眉的那几条并已改</li><li>本课验证三步走完：自核逐条有证据、换一个人上手过、只改卡点并复测（记下三样）</li></ol>
+    <div class="t">验收标准（9 条）</div>
+    <ol class="check"><li>一页规格书，条数 ≤5，与意图文档的三件对得上</li><li>每条都答满六个格子，「怎么算做完」能指着验</li><li>每条都补了异常三问（空数据、改主意、手机放不下）</li><li>全文没有「智能」「自动」「优化」这类词</li><li>同桌照每条规格复述过屏幕长什么样，复述不出已改</li><li>需求人听过你念的版本，你记下了他皱眉的那几条并已改</li><li>这一圈四步都走过：需求与意图各只动了一行、规格做精、一个能跑的 v3 在手上</li><li>写了一句对照：v3 比 v2 精细在哪（差在每条都说清了）</li><li>本课验证三步走完：自核逐条有证据、换一个人上手过、只改卡点并复测（记下三样）</li></ol>
   </div>
 
-  <footer>做不完不要紧，把卡住的地方记下来——下一步就是解决它。</footer>
+  <footer>本课件由课时档案的 <code>index.md</code> 与 <code>index.json</code> 生成，别手改；教师教案见同目录 <code>*-plan.html</code>。</footer>
 </div>
 <script>
 document.addEventListener('click', function (e) {
