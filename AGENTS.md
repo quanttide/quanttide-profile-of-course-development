@@ -1,10 +1,10 @@
-# AGENTS.md — 课程开发工作指南
+# AGENTS.md — 课程研发工作指南
 
-本文档为在 **quanttide-profile-of-course-development**（课程开发档案，即 `data/profile`）中工作的 Agent 与协作者提供指南。
+本文档为在 **quanttide-profile-of-course-development**（课程研发档案，即 `data/profile`）中工作的 Agent 与协作者提供指南。
 
 ## 结构与贡献规范
 
-- 结构、命名与上架路径的正本：[README.md](README.md) 的「目录结构」一节——只写在那里，改动结构先改它。
+- 结构、命名与上架路径的正本：[README.md](README.md) 的"目录结构"一节——只写在那里，改动结构先改它。
 - 贡献规范：`CONTRIBUTING.md`，改动课程内容前先按其执行，分两部分：基本动作（新增课程、新增课时、编辑内容、迁移课时、提交）与验收标准。
 
 ## 课程分级
@@ -20,6 +20,6 @@
 
 ## 文档分工
 
-- **课程清单与各课程现状**：见 [README.md](README.md) 的「课程清单」一节。
+- **课程清单与各课程现状**：见 [README.md](README.md) 的"课程清单"一节。
 - **贡献规范与课程登记动作**：见 [CONTRIBUTING.md](CONTRIBUTING.md)。
 - 本文件只写规矩，**不记录具体课程、课时或链接清单**——一列就会过时，还会与 README 打架。
