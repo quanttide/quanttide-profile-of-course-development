@@ -39,7 +39,7 @@
 | 课程 | 定位 | 现状 |
 |---|---|---|
 | [software-engineering/](software-engineering/) | 软件工程 | 课时1：Zed 开发环境 |
-| [devops-engineering/](devops-engineering/) | DevOps 工程 | 课时1：GitHub 开源协作 |
+| [devops-engineering/](devops-engineering/) | DevOps 工程 | 课时1：GitHub 开源协作；课时2：使用量潮第二大脑 |
 | [communication-management/](communication-management/) | 沟通管理 | 课时1：飞书协作 |
 | [data-engineering/](data-engineering/) | 数据工程 | 仅 `index.md` 需求与规划，未成课时 |
 | [english-language/](english-language/) | 英语 | 仅 `index.md` 规划（句法分析为主），未成课时 |
@@ -49,4 +49,4 @@
 | [vibe-writing/](vibe-writing/) | 氛围写作（通识段） | Phase1 五课成课时，规划见 `vibe-writing/index.md` |
 | [course-development/](course-development/) | 课程研发 | 只有 `hello-world.html` 课件，尚未成课时（前身 vibe-teaching，不再单开氛围教学课程） |
 | [career-development/](career-development/) | 职业发展 | 入门任务 `hello-world.html`，生产实习的前置 |
-| [production-internship/](production-internship/) | 生产实习 | 四周一个 Phase，课时未成课件；`lesson1-second-brain/` 是开课前实操材料 |
+| [production-internship/](production-internship/) | 生产实习 | 四周一个 Phase，课时未成课件 |
