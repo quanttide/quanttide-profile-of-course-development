@@ -10,6 +10,10 @@
 
 ## [Unreleased]
 
+### 新增
+
+- 新增智能体工程课程档案：`agent-engineering/README.md` 与协作摩擦题单素材 `agent-engineering/assets/2027-01-02-friction-bank.md`（phase1 题目来源）
+
 ## [0.1.1] - 2026-12-16
 
 ### 变更
