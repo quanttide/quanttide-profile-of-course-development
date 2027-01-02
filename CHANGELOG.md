@@ -13,6 +13,8 @@
 ### 新增
 
 - 新增智能体工程课程档案：`agent-engineering/README.md` 与协作摩擦题单素材 `agent-engineering/assets/2027-01-02-friction-bank.md`（phase1 题目来源）
+- 新增智能体工程课时1「Hello World 智能体」：`agent-engineering/lesson1-hello-world-agent/` 的 `index.md` 与 `index.json`，先做出可运行智能体与启动说明；示例题目改为「读本地文件、用原文回答」（生产里真有人要的答案，不用数行数这类没人关心的指标），并附参考案例代码 `example/hello_agent.py` 与启动说明 `example/README.md`
+- 新增 DevOps 工程课时3「发布序列」：`devops-engineering/lesson3-release-sequence/` 的 `index.md` 与 `index.json`（原智能体工程发布序列移入，题单题一），按「产物由智能体产出、人只给边界与验收」梳理场景；新增 `devops-engineering/README.md` 与根 README 课程登记
 
 ## [0.1.1] - 2026-12-16
 
